@@ -1,0 +1,299 @@
+---
+// Static test page for global.css. Content is hardcoded from the Figma
+// prototype; later the arrays below get replaced by a Supabase query.
+import Layout from "../layouts/Layout.astro";
+import MenuItem from "../components/MenuItem.astro";
+
+const snacks = [
+  { name: "Saltede mandler & peanuts", price: "40" },
+  { name: "Grønne oliven", price: "45" },
+  { name: "Gulerodskage", price: "45" },
+];
+
+const sandwiches = [
+  { name: "Sandwich, vegetar", price: "84", description: "Mozzarella, rucola, cherrytomat, balsamico, parmesan og pesto" },
+  { name: "Sandwich, bresaola", price: "89", description: "Bresaola, rucola, cherrytomat, parmesan og pesto" },
+  { name: "Burratasalat", price: "115", description: "Burrata, rucola, cherrytomat, parmesan, croutoner og balsamico. Med surdejsbrød og smør" },
+];
+
+const pizzas = [
+  { name: "Bresaola", price: "115", description: "Tomat, mozzarella, bresaola, rucola og parmesan", favorite: true },
+  { name: "Burrata", price: "125", description: "Tomat, mozzarella, rucola, parmesan og burrata" },
+  { name: "Chorizo", price: "105", description: "Tomat, mozzarella, chorizo og chili" },
+  { name: "Margherita", price: "95", description: "Tomat, mozzarella og basilikum" },
+];
+
+const drinks = [
+  {
+    title: "Vin", note: "glas / flaske",
+    items: [
+      { name: "Generation “1905”", price: "95 / 400", description: "Hvid · Chardonnay" },
+      { name: "Nespolino", price: "75 / 300", description: "Rød · Sangiovese" },
+      { name: "Generation “1905”", price: "95 / 400", description: "Rød · Grenache" },
+      { name: "Fotanet", price: "80 / 350", description: "Rosé · Cinsault" },
+    ],
+  },
+  {
+    title: "Øl", note: "40 cl",
+    items: [
+      { name: "Fadøl, pilsner", price: "65" },
+      { name: "Julebryg", price: "65", description: "Sæsonøl fra Krenkerup Bryggeri", favorite: true },
+    ],
+  },
+  {
+    title: "Cocktails",
+    items: [
+      { name: "Gin “Sass”", price: "90", favorite: true },
+      { name: "Limoncello Frizzante", price: "90" },
+      { name: "Hyldespritz", price: "90" },
+      { name: "Espresso Martini", price: "100" },
+      { name: "Gin & Tonic", price: "80" },
+      { name: "Irish Coffee", price: "80" },
+    ],
+  },
+  {
+    title: "Kaffe & te", note: "havremælk +5",
+    items: [
+      { name: "Espresso", price: "35" },
+      { name: "Cortado", price: "40" },
+      { name: "Americano", price: "40" },
+      { name: "Te", price: "40", description: "Earl Grey, grøn eller kamille" },
+      { name: "Café latte", price: "45" },
+      { name: "Cappuccino", price: "45" },
+    ],
+  },
+];
+---
+
+<Layout>
+  <header class="site-header">
+    <a href="/" class="logo">Severin</a>
+    <nav class="site-nav" aria-label="Hovedmenu">
+      <a href="/menukort" aria-current="page">Menukort</a>
+      <a href="/selskaber">Selskaber</a>
+      <a href="/gavekort">Gavekort</a>
+      <a href="/en/menu" lang="en">EN</a>
+      <a href="/book-bord" class="btn btn--header">Book bord</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <h1>Menukort</h1>
+      <p class="lead">Bestil og betal ved bordet. Vi tager kort i DKK og EUR.</p>
+      <p class="hero__note">★ Husets favorit · Spørg os gerne om allergener</p>
+    </section>
+
+    <nav class="section-nav" aria-label="Menukort sektioner">
+      <a href="#brunch">Brunch</a>
+      <a href="#snacks">Snacks &amp; kage</a>
+      <a href="#sandwich">Sandwich &amp; salat</a>
+      <a href="#pizza">Pizza</a>
+      <a href="#drikkevarer">Drikkevarer</a>
+    </nav>
+
+    <!-- Mad: list column + green pizza panel -->
+    <div class="food container">
+      <div class="stack">
+        <section id="brunch">
+          <div class="menu-heading"><h2>Brunch</h2><p>serveres til kl. 12</p></div>
+          <MenuItem name="Sunny Benedict" price="75" description="Surdejsbrød, æg, avocado, parmesan og hollandaise" />
+        </section>
+
+        <section id="snacks">
+          <div class="menu-heading"><h2>Snacks &amp; kage</h2></div>
+          <div class="items">
+            {snacks.map((item) => <MenuItem {...item} />)}
+          </div>
+        </section>
+
+        <section id="sandwich">
+          <div class="menu-heading"><h2>Sandwich &amp; salat</h2></div>
+          <div class="items">
+            {sandwiches.map((item) => <MenuItem {...item} />)}
+          </div>
+        </section>
+      </div>
+
+      <section id="pizza" class="pizza">
+        <p class="pizza__eyebrow">Fra kl. 12</p>
+        <h2 class="pizza__title">Pizza</h2>
+        <p class="pizza__note">Håndlavet · én pizza pr. person</p>
+        <div class="items">
+          {pizzas.map((item) => <MenuItem {...item} inverse />)}
+        </div>
+        <a href="/book-bord" class="btn">Book bord</a>
+      </section>
+    </div>
+
+    <!-- Drikkevarer -->
+    <section id="drikkevarer" class="drinks">
+      <div class="container">
+        <h2 class="drinks__title">Drikkevarer</h2>
+        <div class="drinks__grid">
+          {drinks.map((group) => (
+            <section>
+              <div class="menu-heading">
+                <h3>{group.title}</h3>
+                {group.note && <p>{group.note}</p>}
+              </div>
+              <div class="items">
+                {group.items.map((item) => <MenuItem {...item} size="s" />)}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Test strip: other global components -->
+    <section class="container test-strip">
+      <div class="menu-heading"><h2>Test: komponenter</h2></div>
+      <div class="row">
+        <button class="btn" type="button">Send en forespørgsel</button>
+        <button class="time-chip" type="button">10:00</button>
+        <button class="time-chip" type="button" aria-pressed="true">10:30</button>
+        <button class="time-chip" type="button">11:00</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <h2>Åbningstider</h2>
+      <p>Hver dag 10–21</p>
+      <p>Lukket 24.–26. december samt 31. december og 1. januar</p>
+    </div>
+    <div>
+      <h2>Find os</h2>
+      <p>Nybrogade 30, 1203 København K</p>
+      <p><a href="https://maps.google.com/?q=Nybrogade+30+København">Vis rute</a></p>
+    </div>
+    <div>
+      <h2>Kontakt</h2>
+      <p><a href="mailto:info@severin-cph.dk">info@severin-cph.dk</a></p>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* Page layout only – every value is a token from global.css */
+
+  .logo {
+    font-family: var(--ff-caps);
+    font-size: var(--fs-4);
+    color: var(--c-ochre);
+    text-decoration: none;
+  }
+
+  .hero {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-8) var(--space-6);
+    text-align: center;
+    color: var(--c-green);
+  }
+
+  .hero__note {
+    font-size: var(--fs-1);
+    color: var(--c-ink-muted);
+  }
+
+  .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-2) var(--gutter);
+    border-block: 1px solid var(--c-ochre);
+    font-family: var(--ff-caps);
+    font-size: var(--fs-2);
+  }
+
+  .section-nav a {
+    color: var(--c-green);
+    text-decoration: none;
+  }
+
+  .section-nav a:hover { text-decoration: underline; }
+
+  .food {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+  }
+
+  .items {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pizza {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-6) var(--space-4);
+    background: var(--c-green);
+    color: var(--c-cream);
+  }
+
+  .pizza__eyebrow {
+    font-family: var(--ff-caps);
+    font-size: var(--fs-2);
+    letter-spacing: 0.1em;
+  }
+
+  .pizza__title {
+    font-family: var(--ff-serif);
+    font-weight: 500;
+    font-size: var(--fs-6);
+    line-height: 1;
+  }
+
+  .pizza__note {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--c-ochre);
+    font-style: italic;
+  }
+
+  .pizza .btn { justify-self: start; }
+
+  .drinks {
+    padding-block: var(--space-8);
+    background: var(--c-cream-2);
+  }
+
+  .drinks__title {
+    margin-bottom: var(--space-6);
+    font-family: var(--ff-serif);
+    font-weight: 500;
+    font-size: var(--fs-5);
+    text-align: center;
+    color: var(--c-green);
+  }
+
+  .drinks__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-6);
+  }
+
+  .test-strip { padding-block: var(--space-8); }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .food { grid-template-columns: 1fr 1fr; }
+  }
+</style>

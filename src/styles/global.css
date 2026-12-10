@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Severin – global styles
+
+   Colours and fonts come from the Figma prototype ("Eksamen - Severin").
+   Sizes do NOT copy Figma 1:1. They are rounded to three simple systems:
+
+   1. Type scale   – 6 steps: 16 / 20 / 24 / 32 / 48 / 64 px (1–4rem)
+   2. Spacing      – 8px grid: 8 / 16 / 24 / 32 / 48 / 64 px
+   3. Breakpoint   – mobile first, ONE breakpoint at 768px (tablet and up)
+
+   rem is used for type and spacing, so text scales if the user changes
+   their browser font size. px is only used for borders and the breakpoint.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+SC:wght@400;700&display=swap");
+
+/* --- Tokens --------------------------------------------------------------- */
+:root {
+  /* Colour (from Figma variables) */
+  --c-green: #203419;
+  --c-ochre: #c68a4c;
+  --c-wine: #6a2627;
+  --c-cream: #f1e8da;
+  --c-cream-2: #eadfcc;
+  --c-ink: #000;
+  --c-ink-muted: #4b5546;
+
+  /* Fonts */
+  --ff-serif: "Cormorant Garamond", Georgia, serif;
+  --ff-caps: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+
+  /* Type scale (16px base) */
+  --fs-1: 1rem; /* 16px – small text, descriptions */
+  --fs-2: 1.25rem; /* 20px – body, menu items */
+  --fs-3: 1.5rem; /* 24px – nav, buttons, lead */
+  --fs-4: 2rem; /* 32px – h2 */
+  --fs-5: 3rem; /* 48px – h1 mobile */
+  --fs-6: 4rem; /* 64px – h1 desktop */
+
+  /* Line height: tight for headings, open for reading */
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+
+  /* Spacing (8px grid) */
+  --space-1: 0.5rem; /*  8px */
+  --space-2: 1rem; /* 16px */
+  --space-3: 1.5rem; /* 24px */
+  --space-4: 2rem; /* 32px */
+  --space-6: 3rem; /* 48px */
+  --space-8: 4rem; /* 64px */
+
+  /* Layout */
+  --page-max: 1440px;
+  --gutter: var(--space-3); /* side padding, mobile */
+  --radius: 8px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--space-8); /* side padding, tablet+ */
+  }
+}
+
+/* --- Reset (minimal) ----------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* --- Base ---------------------------------------------------------------- */
+body {
+  font-family: var(--ff-serif);
+  font-size: var(--fs-2);
+  line-height: var(--lh-body);
+  color: var(--c-ink);
+  background: var(--c-cream);
+}
+
+h1 {
+  font-weight: 500;
+  font-size: var(--fs-5);
+  line-height: var(--lh-tight);
+}
+
+h2 {
+  font-family: var(--ff-caps);
+  font-weight: 700;
+  font-size: var(--fs-4);
+  line-height: var(--lh-tight);
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: var(--fs-6);
+  }
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-ochre);
+  outline-offset: 4px;
+}
+
+/* Intro text under a page heading */
+.lead {
+  max-width: 65ch; /* comfortable reading line length */
+  margin-inline: auto;
+  font-style: italic;
+  font-size: var(--fs-3);
+  color: var(--c-green);
+  text-align: center;
+}
+
+/* --- Header -------------------------------------------------------------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--gutter);
+  background: var(--c-green);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* :not(.btn) so the nav link colour doesn't override the header button */
+.site-nav a:not(.btn) {
+  font-size: var(--fs-3);
+  color: var(--c-cream);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:not(.btn)[aria-current="page"],
+.site-nav a:not(.btn):hover {
+  border-bottom-color: var(--c-ochre);
+}
+
+/* --- Button --------------------------------------------------------------
+   Cream block with a thin rule above and below the text.
+   The two rules are drawn as background layers, 8px in from the edges,
+   so the button is a single element with no extra markup. */
+.btn {
+  --btn-bg: var(--c-cream-2);
+  --btn-line: var(--c-ink);
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  font-family: var(--ff-caps);
+  font-weight: 700;
+  font-size: var(--fs-3);
+  line-height: var(--lh-tight);
+  color: var(--c-ink);
+  text-decoration: none;
+  cursor: pointer;
+  background:
+    linear-gradient(var(--btn-line) 0 0) center top var(--space-1) / calc(100% - 2 * var(--space-1)) 1px no-repeat,
+    linear-gradient(var(--btn-line) 0 0) center bottom var(--space-1) / calc(100% - 2 * var(--space-1)) 1px no-repeat,
+    var(--btn-bg);
+}
+
+.btn:hover {
+  --btn-bg: var(--c-cream);
+}
+
+/* Header version: lighter background, ochre rules */
+.btn--header {
+  --btn-bg: var(--c-cream);
+  --btn-line: var(--c-ochre);
+  color: var(--c-green);
+}
+
+/* --- Time chip (Book bord) ---------------------------------------------- */
+.time-chip {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--c-ink);
+  border-radius: var(--radius);
+  font: 700 var(--fs-3) / var(--lh-tight) var(--ff-serif);
+  background: var(--c-cream);
+  cursor: pointer;
+}
+
+.time-chip[aria-pressed="true"] {
+  background: var(--c-green);
+  color: var(--c-cream);
+}
+
+/* --- Card (forside) ------------------------------------------------------ */
+.card {
+  display: block;
+  color: var(--c-cream);
+  text-decoration: none;
+  background: var(--c-green);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card__body {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  font-family: var(--ff-caps);
+  line-height: var(--lh-tight);
+  letter-spacing: 0.05em;
+}
+
+.card__title {
+  font-size: var(--fs-3);
+}
+.card__meta {
+  font-size: var(--fs-1);
+}
+
+/* --- Menu item ------------------------------------------------------------
+   Name ........ price
+   Description (italic, muted)                                         */
+.menu-item {
+  display: grid;
+  gap: 4px;
+}
+
+.menu-item__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  color: var(--c-green);
+}
+
+.menu-item__name {
+  font-weight: 600;
+  font-size: var(--fs-3);
+  line-height: var(--lh-tight);
+}
+
+.menu-item__fav {
+  color: var(--c-wine);
+}
+
+/* Dotted leader between name and price */
+.menu-item__row::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-bottom: 1px dotted currentColor;
+  opacity: 0.5;
+}
+
+.menu-item__price {
+  order: 2;
+  font-weight: 500;
+  font-size: var(--fs-3);
+}
+
+.menu-item__desc {
+  font-style: italic;
+  font-size: var(--fs-1);
+  color: var(--c-ink-muted);
+}
+
+/* Smaller version for the drinks list */
+.menu-item--s .menu-item__name,
+.menu-item--s .menu-item__price {
+  font-size: var(--fs-2);
+}
+
+/* On the dark green panel (pizza) */
+.menu-item--inverse .menu-item__row  { color: var(--c-cream); }
+.menu-item--inverse .menu-item__fav  { color: var(--c-ochre); }
+.menu-item--inverse .menu-item__desc { color: var(--c-cream-2); }
+
+/* Menu section heading: small caps title, optional note, ochre rule below */
+.menu-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--c-ochre);
+  color: var(--c-green);
+}
+
+.menu-heading h2,
+.menu-heading h3 {
+  font-family: var(--ff-caps);
+  font-weight: 500;
+  font-size: var(--fs-4);
+  letter-spacing: 0.05em;
+}
+
+.menu-heading h3 { font-size: var(--fs-3); }
+
+.menu-heading p {
+  font-style: italic;
+  font-size: var(--fs-1);
+  color: var(--c-ink-muted);
+}
+
+/* --- Footer -------------------------------------------------------------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-6);
+  padding: var(--space-8) var(--gutter);
+  background: var(--c-green);
+  color: var(--c-cream-2);
+}
+
+.site-footer h2 {
+  margin-bottom: var(--space-3);
+}
+
+.social {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--c-ochre);
+}
+
+/* --- Utilities ----------------------------------------------------------- */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--page-max));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
