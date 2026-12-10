@@ -1,0 +1,195 @@
+---
+// Menu page. Data comes from Supabase (see src/lib/menu.ts).
+// The page only decides which categories go in which section.
+import Layout from "../layouts/Layout.astro";
+import MenuItem from "../components/MenuItem.astro";
+import { getMenu, itemsIn } from "../lib/menu";
+
+const rows = await getMenu();
+
+const food = [
+  { id: "brunch", title: "Brunch", note: "served until 12", categories: ["brunch"] },
+  { id: "snacks", title: "Snacks & cake", categories: ["snacks"] },
+  { id: "sandwiches", title: "Sandwiches & salads", categories: ["sandwich"] },
+];
+
+const pizzas = itemsIn(rows, ["pizza"]);
+
+const drinks = [
+  { title: "Wine", note: "glass / bottle", categories: ["hvidvin", "roedvin", "rose"] },
+  { title: "Draught beer", note: "40 cl", categories: ["fadoel"] },
+  { title: "Cocktails", categories: ["drinks"] },
+  { title: "Soft drinks", note: "40 cl", categories: ["soda"] },
+  { title: "Coffee & tea", note: "oat milk +5", categories: ["kaffe"] },
+  { title: "Water", categories: ["vand"] },
+];
+---
+
+<Layout title="Menu">
+  <main>
+    <section class="hero container">
+      <h1>Menu</h1>
+      <p class="lead">Order and pay at the table. We accept cards in DKK and EUR.</p>
+      <p class="hero__note">★ House favourite · Ask us about allergens</p>
+    </section>
+
+    <nav class="section-nav" aria-label="Menu sections">
+      {food.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
+      <a href="#pizza">Pizza</a>
+      <a href="#drinks">Drinks</a>
+    </nav>
+
+    <!-- Food: list column + green pizza panel -->
+    <div class="food container">
+      <div class="stack">
+        {food.map((section) => (
+          <section id={section.id}>
+            <div class="menu-heading">
+              <h2>{section.title}</h2>
+              {section.note && <p>{section.note}</p>}
+            </div>
+            <div class="items">
+              {itemsIn(rows, section.categories).map((item) => <MenuItem {...item} />)}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <section id="pizza" class="pizza">
+        <p class="pizza__eyebrow">From 12:00</p>
+        <h2 class="pizza__title">Pizza</h2>
+        <p class="pizza__note">Handmade · one pizza per person</p>
+        <div class="items">
+          {pizzas.map((item) => <MenuItem {...item} inverse />)}
+        </div>
+        <a href="/book" class="btn">Book a table</a>
+      </section>
+    </div>
+
+    <!-- Drinks -->
+    <section id="drinks" class="drinks">
+      <div class="container">
+        <h2 class="drinks__title">Drinks</h2>
+        <div class="drinks__grid">
+          {drinks.map((group) => (
+            <section>
+              <div class="menu-heading">
+                <h3>{group.title}</h3>
+                {group.note && <p>{group.note}</p>}
+              </div>
+              <div class="items">
+                {itemsIn(rows, group.categories).map((item) => <MenuItem {...item} size="s" />)}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  /* Page layout only – every value is a token from global.css */
+
+  .hero {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-8) var(--space-6);
+    text-align: center;
+    color: var(--c-green);
+  }
+
+  .hero__note {
+    font-size: var(--fs-1);
+    color: var(--c-ink-muted);
+  }
+
+  .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-2) var(--gutter);
+    border-block: 1px solid var(--c-ochre);
+    font-family: var(--ff-caps);
+    font-size: var(--fs-2);
+  }
+
+  .section-nav a {
+    color: var(--c-green);
+    text-decoration: none;
+  }
+
+  .section-nav a:hover { text-decoration: underline; }
+
+  .food {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+  }
+
+  .items {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pizza {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-6) var(--space-4);
+    background: var(--c-green);
+    color: var(--c-cream);
+  }
+
+  .pizza__eyebrow {
+    font-family: var(--ff-caps);
+    font-size: var(--fs-2);
+    letter-spacing: 0.1em;
+  }
+
+  .pizza__title {
+    font-family: var(--ff-serif);
+    font-weight: 500;
+    font-size: var(--fs-6);
+    line-height: 1;
+  }
+
+  .pizza__note {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--c-ochre);
+    font-style: italic;
+  }
+
+  .pizza .btn { justify-self: start; }
+
+  .drinks {
+    padding-block: var(--space-8);
+    background: var(--c-cream-2);
+  }
+
+  .drinks__title {
+    margin-bottom: var(--space-6);
+    font-family: var(--ff-serif);
+    font-weight: 500;
+    font-size: var(--fs-5);
+    text-align: center;
+    color: var(--c-green);
+  }
+
+  .drinks__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .food { grid-template-columns: 1fr 1fr; }
+  }
+</style>

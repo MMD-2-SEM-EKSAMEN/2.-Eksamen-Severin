@@ -130,23 +130,66 @@ a {
   text-align: center;
 }
 
-/* --- Header -------------------------------------------------------------- */
+/* --- Header -------------------------------------------------------------
+   Mobile: logo + burger button, nav opens below as a column.
+   768px+: burger hidden, nav always visible in a row. */
 .site-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-2) var(--space-4);
   padding: var(--space-3) var(--gutter);
   background: var(--c-green);
 }
 
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
+.logo {
+  font-family: var(--ff-caps);
+  font-size: var(--fs-4);
+  line-height: var(--lh-tight);
+  color: var(--c-ochre);
+  text-decoration: none;
 }
+
+/* Burger: one bar (the span) + two more drawn with ::before and ::after */
+.nav-toggle {
+  padding: var(--space-1);
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  display: block;
+  width: var(--space-4);
+  height: 2px;
+  background: var(--c-cream);
+}
+
+.nav-toggle__bars { position: relative; }
+
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: "";
+  position: absolute;
+}
+
+.nav-toggle__bars::before { top: calc(-1 * var(--space-1)); }
+.nav-toggle__bars::after  { top: var(--space-1); }
+
+.site-nav {
+  display: none;
+  flex-basis: 100%;          /* own row under logo + burger */
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+/* Open state is read straight from the button's aria-expanded */
+.nav-toggle[aria-expanded="true"] ~ .site-nav { display: flex; }
 
 /* :not(.btn) so the nav link colour doesn't override the header button */
 .site-nav a:not(.btn) {
@@ -159,6 +202,19 @@ a {
 .site-nav a:not(.btn)[aria-current="page"],
 .site-nav a:not(.btn):hover {
   border-bottom-color: var(--c-ochre);
+}
+
+@media (min-width: 768px) {
+  .nav-toggle { display: none; }
+
+  .site-nav {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: 0;
+  }
 }
 
 /* --- Button --------------------------------------------------------------

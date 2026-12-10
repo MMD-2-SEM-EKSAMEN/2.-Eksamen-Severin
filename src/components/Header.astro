@@ -1,0 +1,38 @@
+---
+// Site header. On mobile the nav is hidden behind a burger button.
+const links = [
+  { href: "/menu", label: "Menu" },
+  { href: "/private-events", label: "Private events" },
+  { href: "/gift-cards", label: "Gift cards" },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+---
+
+<header class="site-header">
+  <a href="/" class="logo">Severin</a>
+
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="nav-toggle__bars" aria-hidden="true"></span>
+    <span class="visually-hidden">Menu</span>
+  </button>
+
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    {links.map((link) => (
+      <a href={link.href} aria-current={path === link.href ? "page" : undefined}>{link.label}</a>
+    ))}
+    <a href="/da" lang="da">DA</a>
+    <a href="/book" class="btn btn--header">Book a table</a>
+  </nav>
+</header>
+
+<script>
+  // aria-expanded is both the state for screen readers AND the hook the
+  // CSS uses to show the nav. One attribute, no extra class to keep in sync.
+  const toggle = document.querySelector(".nav-toggle");
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+  });
+</script>
