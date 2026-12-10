@@ -1,5 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://docs.astro.build/en/reference/configuration-reference/
+// https://astro.build/config
 export default defineConfig({});
