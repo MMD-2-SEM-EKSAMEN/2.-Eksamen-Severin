@@ -17,6 +17,7 @@ export interface MenuRow {
   price_bottle: number | null;
   is_favorite: boolean;
   sort_order: number;
+  menu_items_category: string[] | null; // filter tags, e.g. ["morning", "drinks"]
 }
 
 // What <MenuItem> needs
@@ -25,12 +26,13 @@ export interface Item {
   price: string;
   description?: string;
   favorite: boolean;
+  tags: string[];
 }
 
 // Wine type comes from the category, not the description
 const WINE_TYPE: Record<string, string> = {
-  hvidvin: "White",
-  roedvin: "Red",
+  white_wine: "White",
+  red_wine: "Red",
   rose: "Rosé",
 };
 
@@ -63,7 +65,16 @@ export function toItem(row: MenuRow): Item {
     price: row.price_bottle ? `${row.price} / ${row.price_bottle}` : String(row.price),
     description: wineType ? [wineType, description].filter(Boolean).join(" · ") : description,
     favorite: row.is_favorite,
+    tags: filterTags(row),
   };
+}
+
+// Tags the filter buttons match against. "favorite" comes from is_favorite
+// (the yes/no column), not from the tag list, so there is one source of truth.
+function filterTags(row: MenuRow): string[] {
+  const tags = (row.menu_items_category ?? []).filter((tag) => tag !== "favorite");
+  if (row.is_favorite) tags.push("favorite");
+  return tags;
 }
 
 // All items in one or more categories, already sorted by sort_order

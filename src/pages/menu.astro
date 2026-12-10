@@ -3,6 +3,7 @@
 // The page only decides which categories go in which section.
 import Layout from "../layouts/Layout.astro";
 import MenuItem from "../components/MenuItem.astro";
+import MenuFilter from "../components/MenuFilter.astro";
 import { getMenu, itemsIn } from "../lib/menu";
 
 const rows = await getMenu();
@@ -16,12 +17,12 @@ const food = [
 const pizzas = itemsIn(rows, ["pizza"]);
 
 const drinks = [
-  { title: "Wine", note: "glass / bottle", categories: ["hvidvin", "roedvin", "rose"] },
-  { title: "Draught beer", note: "40 cl", categories: ["fadoel"] },
+  { title: "Wine", note: "glass / bottle", categories: ["white_wine", "red_wine", "rose"] },
+  { title: "Draught beer", note: "40 cl", categories: ["draft_beer"] },
   { title: "Cocktails", categories: ["drinks"] },
   { title: "Soft drinks", note: "40 cl", categories: ["soda"] },
-  { title: "Coffee & tea", note: "oat milk +5", categories: ["kaffe"] },
-  { title: "Water", categories: ["vand"] },
+  { title: "Coffee & tea", note: "oat milk +5", categories: ["coffee"] },
+  { title: "Water", categories: ["water"] },
 ];
 ---
 
@@ -39,11 +40,13 @@ const drinks = [
       <a href="#drinks">Drinks</a>
     </nav>
 
+    <MenuFilter />
+
     <!-- Food: list column + green pizza panel -->
-    <div class="food container">
-      <div class="stack">
+    <div class="food container" data-filter-group>
+      <div class="stack" data-filter-group>
         {food.map((section) => (
-          <section id={section.id}>
+          <section id={section.id} data-filter-group>
             <div class="menu-heading">
               <h2>{section.title}</h2>
               {section.note && <p>{section.note}</p>}
@@ -55,7 +58,7 @@ const drinks = [
         ))}
       </div>
 
-      <section id="pizza" class="pizza">
+      <section id="pizza" class="pizza" data-filter-group>
         <p class="pizza__eyebrow">From 12:00</p>
         <h2 class="pizza__title">Pizza</h2>
         <p class="pizza__note">Handmade · one pizza per person</p>
@@ -67,12 +70,12 @@ const drinks = [
     </div>
 
     <!-- Drinks -->
-    <section id="drinks" class="drinks">
+    <section id="drinks" class="drinks" data-filter-group>
       <div class="container">
         <h2 class="drinks__title">Drinks</h2>
         <div class="drinks__grid">
           {drinks.map((group) => (
-            <section>
+            <section data-filter-group>
               <div class="menu-heading">
                 <h3>{group.title}</h3>
                 {group.note && <p>{group.note}</p>}

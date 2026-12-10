@@ -1,0 +1,71 @@
+---
+// Filter buttons for the menu. Clicking one hides every .menu-item whose
+// data-tags doesn't contain the filter, plus any section left empty.
+// Progressive enhancement: the bar starts `hidden` and the script shows it,
+// so without JavaScript the full menu shows and no dead buttons appear.
+
+const FILTERS = [
+  { value: "all",      label: "All" },
+  { value: "favorite", label: "★ Favourites" },
+  { value: "morning",  label: "Morning" },
+  { value: "snacks",   label: "Snacks" },
+  { value: "sandwich", label: "Sandwiches" },
+  { value: "pizza",    label: "Pizza" },
+  { value: "drinks",   label: "Drinks" },
+];
+---
+
+<div class="menu-filter" role="group" aria-label="Filter the menu" data-menu-filter hidden>
+  {FILTERS.map((filter) => (
+    <button
+      type="button"
+      class="time-chip"
+      data-filter={filter.value}
+      aria-pressed={filter.value === "all" ? "true" : "false"}
+    >
+      {filter.label}
+    </button>
+  ))}
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-menu-filter]");
+
+  if (bar) {
+    const buttons = bar.querySelectorAll<HTMLButtonElement>("button");
+    const items = document.querySelectorAll<HTMLElement>("[data-tags]");
+    const groups = document.querySelectorAll<HTMLElement>("[data-filter-group]");
+
+    bar.hidden = false;
+
+    // One listener on the bar instead of one per button (event delegation)
+    bar.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest("button");
+      if (!button) return;
+
+      const filter = button.dataset.filter;
+
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+
+      items.forEach((item) => {
+        const tags = item.dataset.tags?.split(" ") ?? [];
+        item.hidden = filter !== "all" && !tags.includes(filter!);
+      });
+
+      // Hide a section (heading included) when none of its items are visible
+      groups.forEach((group) => {
+        group.hidden = !group.querySelector("[data-tags]:not([hidden])");
+      });
+    });
+  }
+</script>
+
+<style>
+  .menu-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--gutter) 0;
+  }
+</style>
