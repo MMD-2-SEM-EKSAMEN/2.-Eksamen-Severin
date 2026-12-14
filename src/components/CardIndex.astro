@@ -1,0 +1,52 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  title: string;
+  hours: string;
+  description: string;
+  href?: string;
+}
+
+const { src, alt, title, hours, description, href = "/menu" } = Astro.props;
+---
+
+<a class="card" href={href}>
+  <img class="card__image" src={src} alt={alt} width="1425" height="992" />
+
+  <div class="card__body">
+    <h2 class="card__title">{title}</h2>
+    <p class="card__meta">{hours}</p>
+    <p class="card__description">{description}</p>
+  </div>
+</a>
+
+<style>
+  .card__image {
+    height: auto;
+    aspect-ratio: 1425 / 992;
+  }
+
+  .card__body {
+    display: block;
+    min-height: 10.25rem;
+    padding: 0.8125rem 1.75rem 1.4375rem;
+    line-height: normal;
+    letter-spacing: 0.06em;
+  }
+
+  .card__title {
+    font-family: inherit;
+    font-size: 1.5625rem;
+    font-weight: 400;
+  }
+
+  .card__meta {
+    font-size: 0.9375rem;
+  }
+
+  .card__description {
+    font-size: 1.3125rem;
+    white-space: pre-line;
+  }
+</style>
