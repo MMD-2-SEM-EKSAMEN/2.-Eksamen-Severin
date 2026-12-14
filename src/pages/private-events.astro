@@ -1,0 +1,179 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="privat-events" lang="da">
+    <main>
+        <section class="intro">
+            <h1>Private Events</h1>
+            <p class="lead">
+                Birthday, company party or Christmas lunch – we have the place for you!
+            </p>
+        </section>
+        <section class="hero">
+            <div class="hero-text">
+                <h2>Have your party at Severin</h2>
+                <p>           Host a birthday, company party or Christmas lunch in our lounge. You get
+          unlimited sourdough pizza for 2 hours, served on tables for sharing, and
+          you can stay until midnight.
+ </p>
+            </div>
+            <img src="public/severin-selskab-billede.webp" alt="Selskab omkring bord hos Severin"/>
+        </section>
+        <section class="container info">
+            <div>
+                <h3>What you get</h3>
+                <h4>Sourdough pizza to share<span> 2 hours</span></h4>
+                <p>Handmade and baked in a stone oven, all four varieties.</p>
+
+                    <h4>Rooms on the ground floor<span> Until midnight</span></h4>
+                <p>You can stay until midnight.</p>
+                          <h4>Drinks<span> Pay as you go</span></h4>
+                <p>Wine, cocktails, coffee and tea from our drinks menu.</p>
+                <h3 class="second">Good to know</h3>
+                <h4>Number of guests<span>From 10 people</span></h4>
+                <div class="row">
+                    <div>
+                        <h4>Fewer than 10 guests?</h4>
+                        <p>From 6 people, we reserve tables for you.</p>
+                    </div>
+                    <a class="btn" href="/book-bord">Book a table</a>                </div>
+            </div>
+            <aside class="price-card">
+                <p class="label">From 10 people</p>
+                <p class="price">150 DKK</p>
+                <p class="note">per person – unlimited sourdough pizza for 2 hours</p>
+                           <h4> Pizza to share<span> Ad libitum</span></h4>
+                <p>Bruschetta, Burrata, Chorizo, margherita</p>
+                  <h4> Open until<span> Midnight</span></h4>
+                <p>You can stay in the lounge</p>
+                 <a class="btn" href="/kontakt">Send an enquiry</a>   
+            </aside>
+        </section>
+    </main>
+</Layout>
+<style>
+    .intro {
+        display: grid;
+        gap: var(--space-2);
+        padding: var(--space-6);
+        text-align: center;
+    }
+    .intro .lead{
+        color: var(--c-ink);
+    }
+    .hero{
+        background: var(--c-wine);
+        color: var(--c-cream);
+    }
+    .hero-text{
+        display: grid;
+        gap: var(--space-3);
+        align-content: center;
+        padding: var(--space-6) var(--gutter);
+    }
+    .hero-text p {
+padding-block: var(--space-3);
+border-block: 1px solid var(--c-ochre);
+font-size: var(--fs-1);
+    }
+    .hero img{
+        width: 100%;
+        height: 16rem;
+        object-fit: cover;
+    }
+    .info {
+        display: grid;
+        gap: var(--space-6);
+        padding-block: var(--space-6)
+    }
+    .info h3{
+        padding-bottom: var(--space-2);
+        border-bottom: 1px solid var(--c-ink);
+        font-family: var(--ff-caps);
+        font-weight: 500;
+        font-size: var(--fs-3);
+        text-transform: uppercase;
+        color: var(--c-ink);
+    }
+    .info h3.second{
+        margin-top: var(--space-8);
+    }
+    h4{
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-2);
+        margin: var(--space-3)0 0;
+        font-size: var(--fs-3);
+        text-transform: uppercase;
+    }
+    h4 span {
+        font-family: var(--ff-serif);
+        font-size: var(--fs-1);
+        font-style: italic;
+        font-weight: 400;
+        text-transform: none;
+    }
+    .info p{
+        font-size: var(--fs-1);
+    }
+    .row{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: var(--space-2);
+    }
+    .row .btn{
+        font-size: var(--fs-1);
+        padding: var(--space-1) var(--space-3);
+    }
+    .price-card{
+        display: flex;
+        flex-direction: column;
+        padding: var(--space-4)var(--space-3);
+        background: var(--c-green);
+        color: var(--c-cream);
+    }
+    .label {
+        color: var(--c-ochre);
+        font-family: var(--ff-caps);
+        font-size: var(--fs-3);
+        text-transform: uppercase;
+    }
+    .price {
+        font-size: var(--fs-5);
+    }
+    .note {
+        padding-bottom: var(--space-3);
+        border-bottom: 1px solid var(--c-ochre);
+    }
+    .price-card .btn{
+        align-self: center;
+        margin-top: var(--space-6);
+    }
+    @media(min-width:768px){
+        .hero,.info{
+display: grid;
+grid-template-columns: 1fr 1fr;
+        }
+        .hero img{
+            height: 100%;
+        }
+        .hero-text{
+            padding-inline:var(--space-8);
+        }
+        .info{
+            gap: var(--space-8);
+            padding-block: var(--space-8);
+        }
+        .price-card{
+            padding: var(--space-6);
+        }
+        .price{
+            font-size: var(--fs-6);
+        }
+        .price-card .btn{
+            margin-top: var(--space-8);
+    
+        }
+    }
+</style>
