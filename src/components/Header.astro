@@ -1,5 +1,5 @@
 ---
-// Site header. On mobile the nav is hidden behind a burger button.
+// Header på alle sider. På mobil er menuen gemt bag burger knappen.
 const links = [
   { href: "/index", label: "Home" },
   { href: "/private-events", label: "Private events" },
@@ -35,8 +35,9 @@ const path = Astro.url.pathname.replace(/\/$/, "");
 </header>
 
 <script>
-  // aria-expanded is both the state for screen readers AND the hook the
-  // CSS uses to show the nav. One attribute, no extra class to keep in sync.
+  // Vi skifter bare aria-expanded mellem true/false. Skærmlæsere kan læse
+  // den, og CSS'en bruger den samme til at vise menuen, så vi ikke skal
+  // holde styr på en ekstra klasse også
   const toggle = document.querySelector(".nav-toggle");
 
   toggle?.addEventListener("click", () => {
