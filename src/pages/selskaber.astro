@@ -1,0 +1,190 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Selskaber" lang="da">
+  <main>
+    <section class="intro">
+      <h1>Selskaber</h1>
+      <p class="lead">Fødselsdagen, firmafesten eller julefrokost – så har vi stedet til dig!</p>
+    </section>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Hold fest hos Severin</h2>
+        <p>
+          Hold fødselsdag, firmafest eller julefrokost i vores stue. I får fri
+          surdejspizza i 2 timer, som serveres på borde til deling, og I kan
+          blive til midnat.
+        </p>
+      </div>
+      <img src="severin-selskab-billede.webp" alt="Selskab omkring bord hos Severin" />
+    </section>
+
+    <section class="container info">
+      <div>
+        <h3>Det får I</h3>
+
+        <h4>Surdejspizza til deling <span>2 timer</span></h4>
+        <p>Håndlavet og bagt i stenovn, alle fire varianter.</p>
+
+        <h4>Lokaler i stueetagen <span>Til kl. 00</span></h4>
+        <p>I kan blive til midnat.</p>
+
+        <h4>Drikkevarer <span>Efter forbrug</span></h4>
+        <p>Vin, cocktails, kaffe og te fra vores drikkekort.</p>
+
+        <h3 class="second">Godt at vide</h3>
+
+        <h4>Antal gæster <span>Fra 10 personer</span></h4>
+
+        <div class="row">
+          <div>
+            <h4>Er I færre end 10?</h4>
+            <p>Fra 6 personer reserverer vi borde til jer.</p>
+          </div>
+          <a class="btn" href="/book-bord">Book bord</a>
+        </div>
+      </div>
+
+      <aside class="price-card">
+        <p class="label">Fra 10 personer</p>
+        <p class="price">150 kr.</p>
+        <p class="note">pr. person – fri surdejspizza i 2 timer</p>
+
+        <h4>Pizza til deling <span>Ad libitum</span></h4>
+        <p>Bruschetta, Burrata, Chorizo, margherita</p>
+
+        <h4>Åbent til <span>kl. 00</span></h4>
+        <p>I kan blive i stuen</p>
+
+        <a class="btn" href="/kontakt">Send en forespørgsel</a>
+      </aside>
+    </section>
+  </main>
+</Layout>
+<style>
+    .intro {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--gutter);
+    text-align: center;
+    }
+    .intro .lead {
+        color: var(--c-ink);
+    }
+.hero {
+    background: var(--c-wine);
+    color: var(--c-cream);
+}
+.hero-text {
+    display: grid;
+    gap: var(--space-3);
+    align-content: center;
+    padding: var(--space-6) var(--gutter);
+}
+.hero-text p {
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--c-ochre);
+    font-size: var(--fs-1);
+}
+.hero img{
+    width: 100%;
+    height: 16rem;
+    object-fit: cover;
+}
+.info {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+}
+.info h3{
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--c-ink);
+    font-family: var(--ff-caps);
+    font-weight: 500;
+    font-size: var(--fs-3);
+    text-transform: uppercase;
+    color: var(--c-ink);
+}
+ .info h3.second {
+    margin-top: var(--space-8);
+ }
+ h4{
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin: var(--space-3)0 0;
+    font-size: var(--fs-3);
+    text-transform: uppercase;
+ }
+ h4 span {
+    font-family: var(--ff-serif);
+    font-size: var(--fs-1);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+ }
+ .info p{
+    font-size: var(--fs-1);
+ }
+ .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-2);
+ }
+ .row .btn{
+    font-size: var(--fs-1);
+    padding: var(--space-1) var(--space-3);
+ }
+ .price-card{
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4)var(--space-3);
+    background: var(--c-green);
+    color: var(--c-cream);
+ }
+ .label {
+    color: var(--c-ochre);
+    font-family: var(--ff-caps);
+    font-size: var(--fs-3);
+    text-transform: uppercase;
+ }
+ .price {
+    font-size: var(--fs-5);
+ }
+ .note{
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--c-ochre);
+ }
+ .price-card .btn{
+    align-self: center;
+    margin-top: auto;
+ }
+ @media(min-width:786px){
+   .hero,.info{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+   } 
+   .hero img {
+    height: 100%;
+   }
+   .hero-text{
+    padding-inline: var(--space-8)
+   }
+   .info{
+    gap: var(--space-8);
+    padding-block:var(--space-8)
+   }
+   .price-card{
+    padding: var(--space-6);
+   }
+   .price{
+    font-size: var(--fs-6);
+   }
+   .price-card .btn{
+    margin-top: var(--space-8);
+   }
+ }
+</style>
