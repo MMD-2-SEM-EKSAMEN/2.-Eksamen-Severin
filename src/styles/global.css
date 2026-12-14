@@ -122,7 +122,7 @@ a {
 
 /* Intro text under a page heading */
 .lead {
-  max-width: 65ch; /* comfortable reading line length */
+  max-width: 65ch;
   margin-inline: auto;
   font-style: italic;
   font-size: var(--fs-3);
@@ -130,9 +130,7 @@ a {
   text-align: center;
 }
 
-/* --- Header -------------------------------------------------------------
-   Mobile: logo + burger button, nav opens below as a column.
-   768px+: burger hidden, nav always visible in a row. */
+/* --- Header -------------------------------------------------------------*/
 .site-header {
   display: flex;
   flex-wrap: wrap;
@@ -144,11 +142,7 @@ a {
 }
 
 .logo {
-  font-family: var(--ff-caps);
-  font-size: var(--fs-4);
-  line-height: var(--lh-tight);
-  color: var(--c-ochre);
-  text-decoration: none;
+  max-width: 15rem;
 }
 
 /* Burger: one bar (the span) + two more drawn with ::before and ::after */
@@ -168,7 +162,9 @@ a {
   background: var(--c-cream);
 }
 
-.nav-toggle__bars { position: relative; }
+.nav-toggle__bars {
+  position: relative;
+}
 
 .nav-toggle__bars::before,
 .nav-toggle__bars::after {
@@ -176,12 +172,16 @@ a {
   position: absolute;
 }
 
-.nav-toggle__bars::before { top: calc(-1 * var(--space-1)); }
-.nav-toggle__bars::after  { top: var(--space-1); }
+.nav-toggle__bars::before {
+  top: calc(-1 * var(--space-1));
+}
+.nav-toggle__bars::after {
+  top: var(--space-1);
+}
 
 .site-nav {
   display: none;
-  flex-basis: 100%;          /* own row under logo + burger */
+  flex-basis: 100%; /* own row under logo + burger */
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
@@ -189,7 +189,9 @@ a {
 }
 
 /* Open state is read straight from the button's aria-expanded */
-.nav-toggle[aria-expanded="true"] ~ .site-nav { display: flex; }
+.nav-toggle[aria-expanded="true"] ~ .site-nav {
+  display: flex;
+}
 
 /* :not(.btn) so the nav link colour doesn't override the header button */
 .site-nav a:not(.btn) {
@@ -205,7 +207,9 @@ a {
 }
 
 @media (min-width: 768px) {
-  .nav-toggle { display: none; }
+  .nav-toggle {
+    display: none;
+  }
 
   .site-nav {
     display: flex;
@@ -349,9 +353,15 @@ a {
 }
 
 /* On the dark green panel (pizza) */
-.menu-item--inverse .menu-item__row  { color: var(--c-cream); }
-.menu-item--inverse .menu-item__fav  { color: var(--c-ochre); }
-.menu-item--inverse .menu-item__desc { color: var(--c-cream-2); }
+.menu-item--inverse .menu-item__row {
+  color: var(--c-cream);
+}
+.menu-item--inverse .menu-item__fav {
+  color: var(--c-ochre);
+}
+.menu-item--inverse .menu-item__desc {
+  color: var(--c-cream-2);
+}
 
 /* Menu section heading: small caps title, optional note, ochre rule below */
 .menu-heading {
@@ -373,7 +383,9 @@ a {
   letter-spacing: 0.05em;
 }
 
-.menu-heading h3 { font-size: var(--fs-3); }
+.menu-heading h3 {
+  font-size: var(--fs-3);
+}
 
 .menu-heading p {
   font-style: italic;
