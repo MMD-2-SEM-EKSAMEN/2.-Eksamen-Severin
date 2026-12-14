@@ -37,26 +37,107 @@ const cards = [
     description: "Sunny Benedict\npå surdejsbrød",
   },
 ];
+
+const destination = encodeURIComponent("Nybrogade 30, 1203 København K");
+const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+const appleMapsUrl = `https://maps.apple.com/directions?destination=${destination}`;
 ---
 
 <Layout>
   <main>
-    <section class="hero" style={`background-image: url("${heroImage}")`}></section>
+   <section class="hero" lang="da" style={`background-image: url("${heroImage}")`}>
+  <div class="hero__details">
+    <p>Nybrogade 30, 1203 København K</p>
+    <p>Hver dag 10–21</p>
+  </div>
+</section>
 
     <section class="home-cards" lang="da" aria-label="Mad og drikke">
       {cards.map(({ image, ...card }) => (
         <CardIndex {...card} src={`${photoBase}/${image}`} />
       ))}
     </section>
+
+	<section class="group-booking" lang="da" aria-labelledby="group-booking-title">
+  <div class="group-booking__content">
+    <h2 id="group-booking-title">
+      Gruppe eller<br />
+      Større arrangementer
+    </h2>
+
+    <div class="group-booking__text">
+      <p>Er I 6 eller flere, så reserverer vi bordet til jer.</p>
+      <p>
+        Hvis I bliver 10 eller flere, så har vi andre gode deals til jer,
+        som man bare ikke kan sige nej til.
+      </p>
+    </div>
+
+    <div class="group-booking__action">
+      <a class="btn" href="mailto:info@severin-cph.dk">
+        Send en forespørgelse
+      </a>
+    </div>
+  </div>
+
+  <img
+    class="group-booking__image"
+    src="https://hhonqeiibftyrrvyivbf.supabase.co/storage/v1/object/public/all%20photos/photo_7.png"
+    alt="Gæster ved et langbord hos Severin"
+    width="5056"
+    height="3392"
+    loading="lazy"
+  />
+</section>
+
+<section class="visit" lang="da" aria-labelledby="visit-title">
+  <header class="visit__heading">
+    <h2 id="visit-title">Du finder os på Nybrogade 30, 1203 København K</h2>
+    <p>Klik på kortet for rutevejledning</p>
+  </header>
+
+  <a
+    class="visit__map"
+    href={googleMapsUrl}
+    aria-label="Få rutevejledning til Severin i Google Maps"
+  >
+    <img
+      src={`${photoBase}/severin-kort.webp`}
+      alt=""
+      width="2400"
+      height="1600"
+      loading="lazy"
+    />
+  </a>
+
+
+</section>
   </main>
 </Layout>
 
 <style>
-  .hero {
-    min-height: 80vh;
-    background-size: cover;
-    background-position: center;
-  }
+ .hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: 80vh;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  width: 100%;
+  padding: 0 var(--gutter) var(--space-4);
+  color: white;
+  font-family: var(--ff-caps);
+  font-size: clamp(1.25rem, 2.45vw, 2.3125rem);
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 80%);
+}
 
   .home-cards {
     display: grid;
@@ -76,4 +157,109 @@ const cards = [
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
+
+  .group-booking {
+  display: grid;
+  max-width: 94.5rem;
+  margin: 3.75rem auto 0;
+  background: var(--c-wine);
+  color: var(--c-cream);
+}
+
+.group-booking__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem var(--space-3);
+}
+
+.group-booking h2 {
+  font-family: var(--ff-serif);
+  font-size: clamp(2.5rem, 4.25vw, 4rem);
+  line-height: 0.95;
+}
+
+.group-booking__text {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: clamp(2rem, 4vw, 3.75rem) 0;
+  padding-block: 1.75rem;
+  border-block: 3px solid var(--c-ochre);
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.group-booking__action {
+  align-self: flex-end;
+  margin-top: clamp(2rem, 3.3vw, 3.125rem);
+}
+
+.group-booking__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .group-booking {
+    grid-template-columns: minmax(0, 51.6fr) minmax(0, 48.4fr);
+    min-height: 41.9375rem;
+  }
+
+  .group-booking__content {
+    padding: 3.125rem clamp(1.5rem, 3.3vw, 3.125rem) 1rem;
+  }
+
+  .group-booking__image {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
+
+  .group-booking__action .btn {
+  --btn-line: var(--c-ochre);
+  padding: 1.25rem 2rem;
+  text-align: center;
+}
+
+.visit {
+  display: grid;
+  gap: var(--space-3);
+  width: min(73.9375rem, calc(100% - 2 * var(--space-3)));
+  margin: 3.75rem auto var(--space-8);
+  text-align: center;
+}
+
+.visit__heading {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.visit h2 {
+  font-size: clamp(var(--fs-4), 3.2vw, var(--fs-5));
+  color: var(--c-green);
+}
+
+.visit__heading p {
+  font-size: var(--fs-2);
+  font-style: italic;
+  font-weight: 700;
+}
+
+
+.visit__map {
+  justify-self: center;
+  width: 100%;
+  max-width: 60rem;
+}
+
+.visit__map img {
+  width: 100%;
+  height: auto;
+  
+}
+
 </style>
