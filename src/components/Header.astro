@@ -1,16 +1,18 @@
 ---
 // Site header. On mobile the nav is hidden behind a burger button.
 const links = [
-  { href: "/menu", label: "Menu" },
+  { href: "/index", label: "Home" },
   { href: "/private-events", label: "Private events" },
-  { href: "/gift-cards", label: "Gift cards" },
+  { href: "/book", label: "Book a table" },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, "");
 ---
 
 <header class="site-header">
-  <a href="/" class="logo">Severin</a>
+  <a href="/" class="logo">
+    <img src="src/assets/logo.webp" alt="Severin" />
+  </a>
 
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
     <span class="nav-toggle__bars" aria-hidden="true"></span>
@@ -19,10 +21,16 @@ const path = Astro.url.pathname.replace(/\/$/, "");
 
   <nav id="site-nav" class="site-nav" aria-label="Main">
     {links.map((link) => (
-      <a href={link.href} aria-current={path === link.href ? "page" : undefined}>{link.label}</a>
+      <a href={link.href} aria-current={path === link.href ? "page" : undefined}>
+        {link.label}
+      </a>
     ))}
-    <a href="/da" lang="da">DA</a>
-    <a href="/book" class="btn btn--header">Book a table</a>
+    <a href="/da" lang="da">
+      DA
+    </a>
+    <a href="/book" class="btn btn--header">
+      MENU
+    </a>
   </nav>
 </header>
 
