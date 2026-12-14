@@ -1,22 +1,24 @@
 /* ==========================================================================
-   Severin – global styles
+   Severin – globale styles
 
-   Colours and fonts come from the Figma prototype ("Eksamen - Severin").
-   Sizes do NOT copy Figma 1:1. They are rounded to three simple systems:
+   Farver og fonte er taget fra vores prototype i Figma ("Eksamen - Severin").
+   Størrelserne er IKKE kopieret 1:1 fra Figma, de var for skæve. Vi har
+   rundet dem af til tre faste systemer:
 
-   1. Type scale   – 6 steps: 16 / 20 / 24 / 32 / 48 / 64 px (1–4rem)
-   2. Spacing      – 8px grid: 8 / 16 / 24 / 32 / 48 / 64 px
-   3. Breakpoint   – mobile first, ONE breakpoint at 768px (tablet and up)
+   1. Skriftstørrelser – 6 trin: 16 / 20 / 24 / 32 / 48 / 64 px
+   2. Afstande         – 8px grid: 8 / 16 / 24 / 32 / 48 / 64 px
+   3. Breakpoint       – mobile first, kun ét breakpoint på 768px (tablet og op)
 
-   rem is used for type and spacing, so text scales if the user changes
-   their browser font size. px is only used for borders and the breakpoint.
+   Vi bruger rem til tekst og afstande så siden skalerer med hvis brugeren
+   har sat en større skriftstørrelse i sin browser. px bruges kun til
+   borders og breakpointet.
    ========================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+SC:wght@400;700&display=swap");
 
-/* --- Tokens --------------------------------------------------------------- */
+/* --- Variabler (tokens) ---------------------------------------------------- */
 :root {
-  /* Colour (from Figma variables) */
+  /* Farver – samme navne som variablerne i Figma */
   --c-green: #203419;
   --c-ochre: #c68a4c;
   --c-wine: #6a2627;
@@ -25,23 +27,23 @@
   --c-ink: #000;
   --c-ink-muted: #4b5546;
 
-  /* Fonts */
+  /* Fonte – Georgia er backup hvis Google Fonts ikke loader */
   --ff-serif: "Cormorant Garamond", Georgia, serif;
   --ff-caps: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
 
-  /* Type scale (16px base) */
-  --fs-1: 1rem; /* 16px – small text, descriptions */
-  --fs-2: 1.25rem; /* 20px – body, menu items */
-  --fs-3: 1.5rem; /* 24px – nav, buttons, lead */
+  /* Skriftstørrelser (16px = 1rem) */
+  --fs-1: 1rem; /* 16px – småt, fx beskrivelser */
+  --fs-2: 1.25rem; /* 20px – brødtekst */
+  --fs-3: 1.5rem; /* 24px – nav, knapper, retter */
   --fs-4: 2rem; /* 32px – h2 */
-  --fs-5: 3rem; /* 48px – h1 mobile */
-  --fs-6: 4rem; /* 64px – h1 desktop */
+  --fs-5: 3rem; /* 48px – h1 på mobil */
+  --fs-6: 4rem; /* 64px – h1 på desktop */
 
-  /* Line height: tight for headings, open for reading */
+  /* Linjehøjde: tæt på overskrifter, mere luft i tekst man skal læse */
   --lh-tight: 1.2;
   --lh-body: 1.5;
 
-  /* Spacing (8px grid) */
+  /* Afstande – alt er gange 8px */
   --space-1: 0.5rem; /*  8px */
   --space-2: 1rem; /* 16px */
   --space-3: 1.5rem; /* 24px */
@@ -49,19 +51,19 @@
   --space-6: 3rem; /* 48px */
   --space-8: 4rem; /* 64px */
 
-  /* Layout */
+  /* Layout – max bredde så linjerne ikke bliver alt for lange på store skærme */
   --page-max: 1440px;
-  --gutter: var(--space-3); /* side padding, mobile */
+  --gutter: var(--space-3); /* luft i siderne på mobil */
   --radius: 8px;
 }
 
 @media (min-width: 768px) {
   :root {
-    --gutter: var(--space-8); /* side padding, tablet+ */
+    --gutter: var(--space-8); /* mere luft når skærmen er bredere */
   }
 }
 
-/* --- Reset (minimal) ----------------------------------------------------- */
+/* --- Reset, kun det vi faktisk har brug for ------------------------------- */
 *,
 *::before,
 *::after {
@@ -83,7 +85,7 @@ p {
   margin: 0;
 }
 
-/* --- Base ---------------------------------------------------------------- */
+/* --- Basis --------------------------------------------------------------- */
 body {
   font-family: var(--ff-serif);
   font-size: var(--fs-2);
@@ -120,7 +122,7 @@ a {
   outline-offset: 4px;
 }
 
-/* Intro text under a page heading */
+/* Den kursive intro tekst under h1 */
 .lead {
   max-width: 65ch;
   margin-inline: auto;
@@ -130,7 +132,7 @@ a {
   text-align: center;
 }
 
-/* --- Header -------------------------------------------------------------*/
+/* --- Header (mobil først, burger forsvinder fra 768px) --------------------- */
 .site-header {
   display: flex;
   flex-wrap: wrap;
@@ -145,7 +147,8 @@ a {
   max-width: 15rem;
 }
 
-/* Burger: one bar (the span) + two more drawn with ::before and ::after */
+/* Burgermenu: den midterste streg er selve span'en, de to andre er
+   ::before og ::after. Så slipper vi for et ikon */
 .nav-toggle {
   padding: var(--space-1);
   border: 0;
@@ -181,19 +184,20 @@ a {
 
 .site-nav {
   display: none;
-  flex-basis: 100%; /* own row under logo + burger */
+  flex-basis: 100%; /* nav'en får sin egen række under logo + burger */
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
   padding-block: var(--space-3);
 }
 
-/* Open state is read straight from the button's aria-expanded */
+/* Menuen vises når knappen har aria-expanded="true" (sættes i Header.astro) */
 .nav-toggle[aria-expanded="true"] ~ .site-nav {
   display: flex;
 }
 
-/* :not(.btn) so the nav link colour doesn't override the header button */
+/* :not(.btn) fordi ellers overskrver link-farven Book a table knappen
+   og teksten blev usynlig */
 .site-nav a:not(.btn) {
   font-size: var(--fs-3);
   color: var(--c-cream);
@@ -221,10 +225,10 @@ a {
   }
 }
 
-/* --- Button --------------------------------------------------------------
-   Cream block with a thin rule above and below the text.
-   The two rules are drawn as background layers, 8px in from the edges,
-   so the button is a single element with no extra markup. */
+/* --- Knap ----------------------------------------------------------------
+   Creme boks med en tynd streg over og under teksten, som i Figma.
+   Stregerne er tegnet som baggrunde 8px inde fra kanten, så knapen bare
+   er ét element og vi ikke skal have ekstra divs i HTML'en */
 .btn {
   --btn-bg: var(--c-cream-2);
   --btn-line: var(--c-ink);
@@ -248,14 +252,14 @@ a {
   --btn-bg: var(--c-cream);
 }
 
-/* Header version: lighter background, ochre rules */
+/* Versionen i headeren: lysere baggrund og okker streger */
 .btn--header {
   --btn-bg: var(--c-cream);
   --btn-line: var(--c-ochre);
   color: var(--c-green);
 }
 
-/* --- Time chip (Book bord) ---------------------------------------------- */
+/* --- Tidspunkter på Book bord siden -------------------------------------- */
 .time-chip {
   padding: var(--space-1) var(--space-3);
   border: 1px solid var(--c-ink);
@@ -270,7 +274,7 @@ a {
   color: var(--c-cream);
 }
 
-/* --- Card (forside) ------------------------------------------------------ */
+/* --- Kort på forsiden ----------------------------------------------------- */
 .card {
   display: block;
   color: var(--c-cream);
@@ -300,9 +304,9 @@ a {
   font-size: var(--fs-1);
 }
 
-/* --- Menu item ------------------------------------------------------------
-   Name ........ price
-   Description (italic, muted)                                         */
+/* --- Ret på menuen ---------------------------------------------------------
+   Navn ........ pris
+   Beskrivelse (kursiv, grå) */
 .menu-item {
   display: grid;
   gap: 4px;
@@ -325,7 +329,7 @@ a {
   color: var(--c-wine);
 }
 
-/* Dotted leader between name and price */
+/* Prikkerne mellem navn og pris */
 .menu-item__row::after {
   content: "";
   order: 1;
@@ -346,13 +350,13 @@ a {
   color: var(--c-ink-muted);
 }
 
-/* Smaller version for the drinks list */
+/* Lidt mindre til drikkevarer, der er mange flere af dem */
 .menu-item--s .menu-item__name,
 .menu-item--s .menu-item__price {
   font-size: var(--fs-2);
 }
 
-/* On the dark green panel (pizza) */
+/* Lys tekst på den grønne pizza boks */
 .menu-item--inverse .menu-item__row {
   color: var(--c-cream);
 }
@@ -363,7 +367,7 @@ a {
   color: var(--c-cream-2);
 }
 
-/* Menu section heading: small caps title, optional note, ochre rule below */
+/* Overskrift på hver sektion i menuen (fx Brunch, Vin) med ochre streg under*/
 .menu-heading {
   display: flex;
   align-items: baseline;
@@ -393,7 +397,7 @@ a {
   color: var(--c-ink-muted);
 }
 
-/* --- Footer -------------------------------------------------------------- */
+/* --- Footer ------------------------------------------------------------- */
 .site-footer {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
@@ -413,7 +417,7 @@ a {
   color: var(--c-ochre);
 }
 
-/* --- Utilities ----------------------------------------------------------- */
+/* --- Hjælpeklasser ------------------------------------------------------- */
 .container {
   width: min(100% - 2 * var(--gutter), var(--page-max));
   margin-inline: auto;
@@ -428,8 +432,8 @@ a {
   white-space: nowrap;
 }
 
-/* The `hidden` attribute must win over component display rules
-   (e.g. .menu-item { display: grid }), or filtered items stay visible. */
+/* hidden skal altid vinde. Ellers blev retterne ved med at vises når man
+   filtrerede, fordi .menu-item { display: grid } overskrev hidden */
 [hidden] {
   display: none !important;
 }

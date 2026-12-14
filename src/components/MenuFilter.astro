@@ -1,8 +1,8 @@
 ---
-// Filter buttons for the menu. Clicking one hides every .menu-item whose
-// data-tags doesn't contain the filter, plus any section left empty.
-// Progressive enhancement: the bar starts `hidden` and the script shows it,
-// so without JavaScript the full menu shows and no dead buttons appear.
+// Filterknapperne over menuen. Når man klikker skjules alle retter der
+// ikke har det tag, og sektioner der ender tomme bliver også skjult.
+// Baren starter med hidden og bliver først vist af scriptet. Så hvis JS
+// ikke virker ser man bare hele menuen i stedet for knapper der ikke gør noget
 
 const FILTERS = [
   { value: "all",      label: "All" },
@@ -38,7 +38,7 @@ const FILTERS = [
 
     bar.hidden = false;
 
-    // One listener on the bar instead of one per button (event delegation)
+    // Én eventlistener på hele baren i stedet for én pr knap (event delegation)
     bar.addEventListener("click", (event) => {
       const button = (event.target as HTMLElement).closest("button");
       if (!button) return;
@@ -52,7 +52,7 @@ const FILTERS = [
         item.hidden = filter !== "all" && !tags.includes(filter!);
       });
 
-      // Hide a section (heading included) when none of its items are visible
+      // Skjul hele sektionen (også overskriften) hvis ingen af retterne er synlige
       groups.forEach((group) => {
         group.hidden = !group.querySelector("[data-tags]:not([hidden])");
       });

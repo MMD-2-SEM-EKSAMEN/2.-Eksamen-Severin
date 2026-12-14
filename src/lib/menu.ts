@@ -1,11 +1,12 @@
-// Menu data from Supabase.
-// Runs at BUILD time: Astro fetches once, writes static HTML, and the
-// visitor's browser never talks to Supabase. A menu change = a redeploy.
+// Henter menuen fra Supabase.
+// Det sker når siden bygges, ikke når man besøger den. Astro henter data
+// én gang og laver det om til almindelig HTML, så browseren snakker aldrig
+// med Supabase. Ulempen er at hvergang menuen ændres skal siden bygges igen
 
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.PUBLIC_SUPABASE_KEY;
 
-// One row in the menu_items table
+// Sådan ser én række i menu_items tabellen ud
 export interface MenuRow {
   id: number;
   category: string;
@@ -17,10 +18,10 @@ export interface MenuRow {
   price_bottle: number | null;
   is_favorite: boolean;
   sort_order: number;
-  menu_items_category: string[] | null; // filter tags, e.g. ["morning", "drinks"]
+  menu_items_category: string[] | null; // tags til filteret, fx ["morgen", "drinks"]
 }
 
-// What <MenuItem> needs
+// Det som <MenuItem> skal bruge for at vise en ret
 export interface Item {
   name: string;
   price: string;
@@ -29,7 +30,7 @@ export interface Item {
   tags: string[];
 }
 
-// Wine type comes from the category, not the description
+// Hvid/rød/rose står ikke i beskrivelsen i databasen, så vi tager den fra kategorien
 const WINE_TYPE: Record<string, string> = {
   white_wine: "White",
   red_wine: "Red",
@@ -41,13 +42,13 @@ export async function getMenu(): Promise<MenuRow[]> {
     throw new Error("Missing PUBLIC_SUPABASE_URL or PUBLIC_SUPABASE_KEY. Copy .env.example to .env");
   }
 
-  // Supabase exposes every table as a REST endpoint, so plain fetch is
-  // enough. No extra package needed.
+  // Supabase laver automatisk en URL til hver tabel, så vi kan bare bruge
+  // fetch. Vi behøver ikke installere supabase-js
   const res = await fetch(`${SUPABASE_URL}/rest/v1/menu_items?select=*&order=sort_order`, {
     headers: { apikey: SUPABASE_KEY },
   });
 
-  // Fail the build instead of shipping an empty menu
+  // Hellere at buildet fejler end at vi lægger en tom menu online;)
   if (!res.ok) {
     throw new Error(`Supabase ${res.status}: ${await res.text()}`);
   }
@@ -55,7 +56,7 @@ export async function getMenu(): Promise<MenuRow[]> {
   return res.json();
 }
 
-// Turn a database row into display data (English, Danish as fallback)
+// Laver en række fra databasen om til det vi viser. Engelsk først, og dansk hvis der ikke er en engelsk tekst
 export function toItem(row: MenuRow): Item {
   const description = row.description_en ?? row.description ?? undefined;
   const wineType = WINE_TYPE[row.category];
@@ -69,15 +70,15 @@ export function toItem(row: MenuRow): Item {
   };
 }
 
-// Tags the filter buttons match against. "favorite" comes from is_favorite
-// (the yes/no column), not from the tag list, so there is one source of truth.
+// Tags som filteret leder efter. "favorite" kommer fra is_favorite kolonnen
+// og ikke fra tag listen, så en ret kun kan være favorit ét sted
 function filterTags(row: MenuRow): string[] {
   const tags = (row.menu_items_category ?? []).filter((tag) => tag !== "favorite");
   if (row.is_favorite) tags.push("favorite");
   return tags;
 }
 
-// All items in one or more categories, already sorted by sort_order
+// Alle retter i de kategorier man giver den. De er allerede sorteret efter sort_order
 export function itemsIn(rows: MenuRow[], categories: string[]): Item[] {
   return rows.filter((row) => categories.includes(row.category)).map(toItem);
 }

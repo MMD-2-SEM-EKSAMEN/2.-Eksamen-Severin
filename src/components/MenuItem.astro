@@ -1,13 +1,14 @@
 ---
-// Props match what a Supabase menu row will need later.
+// En ret på menuen: navn ..... pris, og beskrivlese under hvis der er en.
+// Propsene passer til kolonnerne i menu_items tabellen i Supabase.
 interface Props {
   name: string;
   price: string;
   description?: string;
   favorite?: boolean;
-  size?: "m" | "s";      // "s" = drinks list
-  inverse?: boolean;     // light text on the green pizza panel
-  tags?: string[];       // matched by MenuFilter, e.g. ["pizza", "favorite"]
+  size?: "m" | "s";      // "s" bruges til drikkevarer
+  inverse?: boolean;     // lys tekst til den grønne pizza boks
+  tags?: string[];       // bruges af filteret, fx ["pizza", "favorite"]
 }
 
 const { name, price, description, favorite = false, size = "m", inverse = false, tags = [] } = Astro.props;

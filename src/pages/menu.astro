@@ -1,6 +1,6 @@
 ---
-// Menu page. Data comes from Supabase (see src/lib/menu.ts).
-// The page only decides which categories go in which section.
+// Menusiden. Data kommer fra Supabase (se src/lib/menu.ts).
+// Her bestemmer vi kun hvilke kategorier der skal ind i hvilken sektion
 import Layout from "../layouts/Layout.astro";
 import MenuItem from "../components/MenuItem.astro";
 import MenuFilter from "../components/MenuFilter.astro";
@@ -44,7 +44,7 @@ const drinks = [
 
     <MenuFilter />
 
-    <!-- Food: list column + green pizza panel -->
+    <!-- Mad: liste til venstre, grøn pizza boks til højre (under hinanden på mobil) -->
     <div class="food container" data-filter-group>
       <div class="stack" data-filter-group>
         {food.map((section) => (
@@ -77,7 +77,7 @@ const drinks = [
       </section>
     </div>
 
-    <!-- Drinks -->
+    <!-- Drikkevarer -->
     <section id="drinks" class="drinks" data-filter-group>
       <div class="container">
         <h2 class="drinks__title">Drinks</h2>
@@ -102,8 +102,6 @@ const drinks = [
 </Layout>
 
 <style>
-  /* Page layout only – every value is a token from global.css */
-
   .hero {
     display: grid;
     gap: var(--space-2);
