@@ -1,0 +1,297 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BookingForm from "../components/booking/BookingForm.astro";
+import { getBookingTimes, bookingEnabled } from "../lib/supabase.js";
+
+const { times, demo } = await getBookingTimes();
+const testMode = demo || !bookingEnabled || times.length === 0;
+---
+<Layout title="Book bord - Severin">
+  <section class="container hero">
+    <h1>Book Bord</h1>
+    <p class="lead">Vi reserverer borde til grupper på mindst 6 personer. Send en forespørgsel, så bekræfter vi på mail inden for 24 timer. Er I færre, så kom bare forbi. Ventetiden er sjældent mere end 5-15 minutter.</p>
+  </section>
+
+  <div class="booking container" data-demo={String(testMode)}>
+    <BookingForm times={times} demo={testMode} />
+
+    <aside>
+      <section class="summary" aria-label="Jeres forespørgsel">
+        <p class="summary-heading">Jeres forespørgsel</p>
+        <h2>Bord til <span id="summary-guests">6</span></h2>
+        <dl aria-live="polite">
+          <div>
+            <dt>Dato</dt>
+            <dd id="summary-date">Vælg en dato</dd>
+          </div>
+          <div>
+            <dt>Tid</dt>
+            <dd id="summary-time">Vælg et tidspunkt</dd>
+          </div>
+          <div>
+            <dt>Anledning</dt>
+            <dd id="summary-occasion">Ikke valgt</dd>
+          </div>
+        </dl>
+        <p class="summary-note">Reserveret i 2 timer - bekræftes inden for 24 timer</p>
+      </section>
+
+      <article class="party-card">
+        <!-- Erstat denne div med <img src="/images/stuen.jpg" alt="Selskabslokalet hos Severin" /> -->
+        <div class="image-placeholder">Indsæt billede af stuen</div>
+        <div class="party-content">
+          <h2>Er I 10 eller flere?</h2>
+          <p>Få jeres eget lokale i vores “stue” og bliv til midnat. Hold fødselsdag, firmafest eller julefrokosten i stuen.</p>
+        </div>
+      </article>
+    </aside>
+  </div>
+</Layout>
+
+<style>
+  .hero {
+    text-align: center;
+    color: var(--c-green);
+    padding-block: var(--space-4);
+  }
+
+  .hero h1 {
+    margin-bottom: var(--space-2);
+  }
+
+  .booking {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
+  }
+
+  aside {
+    display: none;
+    min-width: 0;
+    flex: 12 1 24rem;
+  }
+
+  .summary {
+    padding: var(--space-3);
+    background: var(--c-green);
+    color: var(--c-cream);
+  }
+
+  .summary-heading {
+    color: var(--c-ochre);
+    font-size: var(--fs-3);
+    font-weight: 700;
+  }
+
+  .summary h2 {
+    font-family: var(--ff-serif);
+    font-size: var(--fs-5);
+    margin-top: var(--space-1);
+  }
+
+  .summary dl {
+    margin: var(--space-3) 0 var(--space-2);
+    border-top: 1px solid var(--c-ochre);
+  }
+
+  .summary dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--c-ochre);
+    font-size: var(--fs-3);
+    font-weight: 700;
+  }
+
+  .summary dt {
+    color: var(--c-ochre);
+  }
+
+  .summary dd {
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .summary-note {
+    margin-top: var(--space-1);
+    font-size: var(--fs-1);
+    font-style: italic;
+    color: var(--c-ochre);
+  }
+
+  .party-card {
+    background: var(--c-wine);
+    color: var(--c-cream);
+  }
+
+  .party-card img,
+  .image-placeholder {
+    width: 100%;
+    aspect-ratio: 19 / 10;
+    object-fit: cover;
+  }
+
+  .image-placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--c-cream-2);
+    color: var(--c-green);
+  }
+
+  .party-content {
+    padding: var(--space-4);
+  }
+
+  .party-content h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .party-content p {
+    border-block: 2px solid var(--c-ochre);
+    padding-block: var(--space-3);
+    font-size: var(--fs-3);
+    font-weight: 700;
+    line-height: var(--lh-tight);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-block: var(--space-8);
+    }
+
+    .booking {
+      padding-bottom: var(--space-8);
+    }
+
+    aside {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .summary {
+      padding: var(--space-4);
+    }
+
+    .summary-note {
+      font-size: var(--fs-2);
+    }
+  }
+</style>
+
+<script>
+  import { sendBooking } from "../lib/supabase.js";
+
+  const form = document.querySelector("#booking-form");
+  const guestInput = document.querySelector("#guests");
+  const minus = document.querySelector("#minus");
+  const plus = document.querySelector("#plus");
+  const date = document.querySelector("#date");
+  const message = document.querySelector("#form-message");
+  const submitButton = form.querySelector('button[type="submit"]');
+  const maxGuests = 42;
+  let guests = 6;
+
+  // Antal gæster
+  function updateGuests() {
+    guestInput.value = guests;
+    document.querySelector("#guest-count").textContent = guests;
+    document.querySelector("#summary-guests").textContent = guests;
+    minus.disabled = guests === 6;
+    plus.disabled = guests >= maxGuests;
+  }
+
+  plus.addEventListener("click", () => {
+    if (guests < maxGuests) guests++;
+    updateGuests();
+  });
+  minus.addEventListener("click", () => {
+    if (guests > 6) guests--;
+    updateGuests();
+  });
+
+  // Dato: første mulige dag er i morgen (dansk tid).
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
+  const tomorrow = new Date(today + "T12:00:00Z");
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  date.min = tomorrow.toISOString().slice(0, 10);
+  const closedDays = ["12-24", "12-25", "12-26", "12-31", "01-01"];
+
+  function checkDate() {
+    date.setCustomValidity("");
+    if (closedDays.includes(date.value.slice(5))) {
+      date.setCustomValidity("Restauranten holder lukket den valgte dato.");
+    }
+    const summary = document.querySelector("#summary-date");
+    if (date.value && date.validity.valid) {
+      summary.textContent = date.value.split("-").reverse().join(".");
+    } else {
+      summary.textContent = "Vælg en dato";
+    }
+  }
+  date.addEventListener("change", () => {
+    checkDate();
+    date.reportValidity();
+  });
+
+  // Opdater oversigten, når et radiofelt vælges.
+  const timeInputs = document.querySelectorAll('input[name="time"]');
+  timeInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+      document.querySelector("#summary-time").textContent = input.value;
+    });
+  });
+  const occasionInputs = document.querySelectorAll('input[name="occasion"]');
+  occasionInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+      document.querySelector("#summary-occasion").textContent = input.value;
+    });
+  });
+
+  // Send forespørgslen, hvis den rigtige database er slået til.
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    checkDate();
+    if (!form.reportValidity()) return;
+
+    message.hidden = false;
+    if (document.querySelector(".booking").dataset.demo === "true") {
+      message.textContent = "Formularen er udfyldt korrekt. Dette er en test, og ingen oplysninger er sendt.";
+      return;
+    }
+
+    const data = new FormData(form);
+    const booking = {
+      guests: Number(data.get("guests")),
+      date: data.get("date"),
+      time: data.get("time"),
+      occasion: data.get("occasion"),
+      message: data.get("message"),
+      name: data.get("name"),
+      email: data.get("email"),
+      phone: data.get("phone")
+    };
+    submitButton.disabled = true;
+    message.textContent = "Sender forespørgsel ...";
+    try {
+      await sendBooking(booking);
+      form.reset();
+      guests = 6;
+      updateGuests();
+      checkDate();
+      document.querySelector("#summary-time").textContent = "Vælg et tidspunkt";
+      document.querySelector("#summary-occasion").textContent = "Ikke valgt";
+      message.textContent = "Tak for jeres forespørgsel. Afvent en bekræftelse fra restauranten på mail.";
+      submitButton.disabled = false;
+    } catch (error) {
+      message.textContent = "Forespørgslen kunne ikke sendes. Prøv igen eller kontakt restauranten.";
+      submitButton.disabled = false;
+    }
+  });
+
+  submitButton.disabled = false;
+</script>
