@@ -1,0 +1,76 @@
+---
+interface Props {
+  image: string;
+}
+
+const { image } = Astro.props;
+---
+
+<article class="party-card">
+  <img src={image} alt="En gæst i mørk jakke går forbi de dækkede borde i selskabslokalet." loading="lazy" />
+
+  <div class="party-content">
+    <h2>Er I 10 eller flere?</h2>
+
+    <p>Få jeres eget lokale i vores “stue” og bliv til midnat. Hold fødselsdag, firmafest eller julefrokosten i stuen.</p>
+  </div>
+
+  <div class="party-button">
+    <a class="btn" href="/private-events">Send en forespørgsel</a>
+  </div>
+</article>
+
+<style>
+  .party-card {
+    background: var(--c-wine);
+    color: var(--c-cream);
+    padding-bottom: 2.5rem;
+    overflow: hidden;
+  }
+
+  .party-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .party-content {
+    padding: var(--space-4);
+  }
+
+  .party-content h2 {
+    font-family: var(--ff-serif);
+    font-size: clamp(2rem, 4.25vw, 4rem);
+    line-height: 1;
+    margin-bottom: var(--space-4);
+  }
+
+  .party-content p {
+    border-block: 3px solid var(--c-ochre);
+    padding-block: 1.75rem;
+    max-width: 27.375rem;
+    font-size: clamp(1.25rem, 2vw, 1.875rem);
+    font-weight: 700;
+    line-height: var(--lh-tight);
+  }
+
+  .party-button {
+    display: flex;
+    justify-content: center;
+    padding-inline: var(--space-2);
+  }
+
+  .btn {
+    --btn-bg: var(--c-cream);
+    --btn-line: var(--c-ochre);
+    text-align: center;
+    padding-block: 1.25rem;
+  }
+
+  @media (min-width: 1200px) {
+    .party-content {
+      padding: 2rem 3.125rem 1.5rem;
+    }
+  }
+</style>

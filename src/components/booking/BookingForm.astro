@@ -1,0 +1,316 @@
+---
+import TimeSlot from "./TimeSlot.astro";
+
+interface Props {
+  data: { time: string }[];
+}
+
+const { data } = Astro.props;
+---
+
+<form id="booking-form" method="post">
+  <section class="form-section">
+    <h2>1. Hvor mange er I?</h2>
+    <div class="counter">
+      <button type="button" id="minus" aria-label="Færre gæster" disabled>−</button>
+      <div class="number"><span id="guest-count">6</span> personer</div>
+      <button type="button" id="plus" aria-label="Flere gæster">+</button>
+      <input type="hidden" name="guests" id="guests" value="6" />
+    </div>
+  </section>
+
+
+  <section class="form-section">
+    <h2>2. Hvornår?</h2>
+    <p class="intro">Skal I bruge et bord i dag? Vi holder ikke borde samme dag, men kom bare forbi - vi finder som regel hurtigt plads til jer.</p>
+    <div>
+      <label class="field-label" for="date">Dato *</label>
+      <input class="field-input" type="date" id="date" name="date" required aria-describedby="closed-days" />
+      <p class="note" id="closed-days">Lukket 24., 25. og 26. december samt 31. december og 1. januar.</p>
+    </div>
+    <fieldset>
+      <legend class="field-label">Tidspunkt *</legend>
+      <div class="times">
+        {data.map((slot) => {
+          return <TimeSlot time={slot.time} />;
+        })}
+      </div>
+      <p class="note">Bordet er reserveret til jer i 2 timer.</p>
+    </fieldset>
+  </section>
+
+
+  <section class="form-section">
+    <h2>3. Anledning?</h2>
+    <fieldset>
+      <legend class="visually-hidden">Vælg anledning</legend>
+      <div class="occasions">
+        <label class="choice">
+          <input class="visually-hidden" type="radio" name="occasion" value="Fødselsdag" />
+          <span class="time-chip">Fødselsdag</span>
+        </label>
+        <label class="choice">
+          <input class="visually-hidden" type="radio" name="occasion" value="Firmadag" />
+          <span class="time-chip">Firmadag</span>
+        </label>
+        <label class="choice">
+          <input class="visually-hidden" type="radio" name="occasion" value="Julefrokost" />
+          <span class="time-chip">Julefrokost</span>
+        </label>
+        <label class="choice">
+          <input class="visually-hidden" type="radio" name="occasion" value="Venner og familie" />
+          <span class="time-chip">Venner og familie</span>
+        </label>
+        <label class="choice">
+          <input class="visually-hidden" type="radio" name="occasion" value="Andet" />
+          <span class="time-chip">Andet</span>
+        </label>
+      </div>
+    </fieldset>
+    <div>
+      <label class="field-label" for="message">Besked</label>
+      <textarea class="field-input" id="message" name="message" placeholder="Allergener, barnevogn, ønsker til bordet ..." maxlength="1000"></textarea>
+    </div>
+  </section>
+
+
+  <section class="form-section">
+    <h2>4. Jeres oplysninger</h2>
+    <div>
+      <label class="field-label" for="name">Navn *</label>
+      <input class="field-input" type="text" id="name" name="name" placeholder="Jeres navn" autocomplete="name" maxlength="100" required />
+    </div>
+    <div class="contact-row">
+      <div>
+        <label class="field-label" for="email">E-mail *</label>
+        <input class="field-input" type="email" id="email" name="email" placeholder="navn@mail.dk" autocomplete="email" maxlength="254" required />
+      </div>
+      <div>
+        <label class="field-label" for="phone">Telefon *</label>
+        <input class="field-input" type="tel" id="phone" name="phone" placeholder="+45" autocomplete="tel" maxlength="30" required />
+      </div>
+    </div>
+    <div>
+      <button class="btn" type="submit" disabled>Send en forespørgsel</button>
+      <p class="note">Vi bekræfter inden for 24 timer.</p>
+    </div>
+    <noscript>JavaScript skal være aktiveret for at bruge bookingformularen.</noscript>
+  </section>
+</form>
+
+<style>
+  form {
+    display: grid;
+    flex: 17 1 32rem;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-3);
+    background: var(--c-green);
+    color: var(--c-cream);
+    border: 1px solid var(--c-wine);
+  }
+
+  .intro {
+    font-weight: 700;
+    font-size: var(--fs-2);
+  }
+
+  .form-section {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .form-section h2 {
+    text-align: center;
+    border-bottom: 1px solid var(--c-ochre);
+    font-family: var(--ff-serif);
+    font-size: clamp(1.875rem, 3.3vw, 3.125rem);
+    padding-bottom: var(--space-1);
+  }
+
+  .counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    max-width: 35rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .number {
+    font-size: var(--fs-3);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  #guest-count {
+    font-size: var(--fs-5);
+  }
+
+  .counter button {
+    background: none;
+    border: none;
+    color: var(--c-cream);
+    font-family: inherit;
+    font-size: var(--fs-5);
+    line-height: var(--lh-tight);
+    min-width: var(--space-4);
+    min-height: var(--space-6);
+    padding: 0;
+    cursor: pointer;
+  }
+
+  #date {
+    max-width: 24rem;
+    min-height: var(--space-8);
+  }
+
+  .times {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1);
+    max-width: 35rem;
+  }
+
+  .occasions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .occasions .time-chip {
+    font-family: var(--ff-caps);
+  }
+
+  .contact-row {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+
+  .field-label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: var(--fs-2);
+    font-weight: 700;
+  }
+
+  label[for="message"],
+  label[for="name"],
+  label[for="email"],
+  label[for="phone"] {
+    font-size: var(--fs-2);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .field-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-1) var(--space-2);
+    min-height: var(--space-6);
+    border: 1px solid var(--c-ink);
+    border-radius: 0;
+    background: var(--c-cream);
+    color: var(--c-ink);
+    font: inherit;
+  }
+
+  textarea.field-input {
+    min-height: calc(2 * var(--space-8));
+    resize: vertical;
+  }
+
+  .note {
+    margin-top: var(--space-1);
+    font-size: var(--fs-1);
+    font-style: italic;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .choice {
+    position: relative;
+    min-width: 0;
+  }
+
+  /* Samme knapstil som tidspunkterne. */
+  .choice .time-chip {
+    display: block;
+    min-height: 58px;
+    padding: var(--space-2);
+    color: var(--c-ink);
+    font-size: var(--fs-2);
+    text-align: center;
+  }
+
+  .choice input:checked + .time-chip {
+    background: var(--c-ochre);
+    color: var(--c-ink);
+  }
+
+  .choice input:focus-visible + .time-chip {
+    outline: 2px solid var(--c-cream);
+    outline-offset: 4px;
+  }
+
+  .btn {
+    --btn-bg: var(--c-cream);
+    --btn-line: var(--c-ochre);
+    padding-block: 1.25rem;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (min-width: 768px) {
+    form {
+      padding: var(--space-6) clamp(1.5rem, 4.76vw, 4.5rem);
+      gap: var(--space-6);
+    }
+
+    .intro {
+      font-size: var(--fs-3);
+    }
+
+    .form-section {
+      gap: var(--space-3);
+    }
+
+    .number {
+      font-size: var(--fs-4);
+    }
+
+    #guest-count, .counter button {
+      font-size: var(--fs-6);
+    }
+
+    .times {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .contact-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    .field-label, .choice .time-chip {
+      font-size: var(--fs-3);
+    }
+
+    .note {
+      font-size: var(--fs-2);
+    }
+  }
+</style>

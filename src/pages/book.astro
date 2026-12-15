@@ -1,0 +1,210 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BookingForm from "../components/booking/BookingForm.astro";
+import BookingSummary from "../components/booking/BookingSummary.astro";
+import PartyCard from "../components/booking/PartyCard.astro";
+
+
+// Hent tidspunkter fra Supabase
+const url = "https://hhonqeiibftyrrvyivbf.supabase.co/rest/v1/";
+
+const table = "booking_time";
+const key = "sb_publishable_2FCjcqh7SDmUOCAG6b9zLg_V6T4uTox";
+
+const options = {
+  headers: {
+    apikey: key
+  }
+};
+
+let data: { time: string }[] = [];
+
+try {
+  const response = await fetch(url + table + "?select=time&order=time.asc", options);
+
+  if (response.ok) {
+    data = await response.json();
+  }
+} catch (error) {
+  console.log("Kunne ikke hente tider", error);
+}
+
+// Brug de samme tider, hvis forbindelsen ikke virker.
+if (data.length === 0) {
+  const times = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "21:00"];
+
+  data = times.map((time) => ({ time }));
+}
+
+console.log("data", data);
+
+
+const image = "https://hhonqeiibftyrrvyivbf.supabase.co/storage/v1/object/public/all%20photos/photo_15.png";
+---
+
+<Layout title="Book bord - Severin">
+
+  <section class="container hero">
+    <h1>Book Bord</h1>
+
+    <p class="lead">Vi reserverer borde til grupper på mindst 6 personer. Send en forespørgsel, så bekræfter vi på mail inden for 24 timer. Er I færre, så kom bare forbi. Ventetiden er sjældent mere end 5-15 minutter.</p>
+  </section>
+
+
+  <div class="booking container">
+
+    <BookingForm data={data} />
+
+    <aside>
+      <BookingSummary />
+      <PartyCard image={image} />
+    </aside>
+
+  </div>
+
+</Layout>
+
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#booking-form")!;
+  const guestInput = document.querySelector<HTMLInputElement>("#guests")!;
+  const minus = document.querySelector<HTMLButtonElement>("#minus")!;
+  const plus = document.querySelector<HTMLButtonElement>("#plus")!;
+  const date = document.querySelector<HTMLInputElement>("#date")!;
+  const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+  const maxGuests = 42;
+  let guests = 6;
+
+
+  // Antal gæster
+  function updateGuests() {
+    guestInput.value = String(guests);
+    document.querySelector("#guest-count")!.textContent = String(guests);
+    document.querySelector("#summary-guests")!.textContent = String(guests);
+    minus.disabled = guests === 6;
+    plus.disabled = guests >= maxGuests;
+  }
+
+  plus.addEventListener("click", () => {
+    if (guests < maxGuests) guests++;
+    updateGuests();
+  });
+  minus.addEventListener("click", () => {
+    if (guests > 6) guests--;
+    updateGuests();
+  });
+
+
+  // Man kan først vælge i morgen.
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
+  const tomorrow = new Date(today + "T12:00:00Z");
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  date.min = tomorrow.toISOString().slice(0, 10);
+  const closedDays = ["12-24", "12-25", "12-26", "12-31", "01-01"];
+
+  function checkDate() {
+    date.setCustomValidity("");
+    if (closedDays.includes(date.value.slice(5))) {
+      date.setCustomValidity("Restauranten holder lukket den valgte dato.");
+    }
+    const summary = document.querySelector("#summary-date")!;
+    if (date.value && date.validity.valid) {
+      summary.textContent = date.value.split("-").reverse().join(".");
+      summary.classList.add("selected");
+    } else {
+      summary.textContent = "Vælg en dato";
+      summary.classList.remove("selected");
+    }
+  }
+  date.addEventListener("change", () => {
+    checkDate();
+    date.reportValidity();
+  });
+
+
+  // Opdater oversigten, når man vælger tid eller anledning.
+  const timeInputs = document.querySelectorAll<HTMLInputElement>('input[name="time"]');
+  timeInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+      const summary = document.querySelector("#summary-time")!;
+      summary.textContent = input.value;
+      summary.classList.add("selected");
+    });
+  });
+  const occasionInputs = document.querySelectorAll<HTMLInputElement>('input[name="occasion"]');
+  occasionInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+      const summary = document.querySelector("#summary-occasion")!;
+      summary.textContent = input.value;
+      summary.classList.add("selected");
+    });
+  });
+
+
+  // Kontrollér felterne uden at sende oplysninger.
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    checkDate();
+    form.reportValidity();
+  });
+
+  submitButton.disabled = false;
+</script>
+
+
+<style>
+  .hero {
+    text-align: center;
+    color: var(--c-green);
+    padding-block: var(--space-4);
+  }
+
+  .hero h1 {
+    margin-bottom: var(--space-2);
+  }
+
+  .hero .lead {
+    color: var(--c-ink-muted);
+    font-weight: 600;
+    max-width: 70rem;
+  }
+
+  .booking {
+    display: grid;
+    gap: var(--space-3);
+    align-items: start;
+    padding-bottom: var(--space-4);
+  }
+
+  aside {
+    display: none;
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-block: var(--space-8);
+    }
+
+    .hero h1 {
+      font-size: clamp(4rem, 6.9vw, 6.5rem);
+    }
+
+    .booking {
+      padding-bottom: var(--space-8);
+      width: min(100% - 2 * var(--space-6), var(--page-max));
+    }
+
+    aside {
+      display: grid;
+      gap: var(--space-3);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .booking {
+      grid-template-columns: minmax(0, 17fr) minmax(0, 12fr);
+    }
+  }
+</style>
