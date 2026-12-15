@@ -1,0 +1,45 @@
+---
+interface Props {
+  time: string;
+}
+
+const { time } = Astro.props;
+const label = time.slice(0, 5);
+---
+
+<label class="choice">
+  <input class="visually-hidden" type="radio" name="time" value={label} required />
+  <span class="time-chip">{label}</span>
+</label>
+
+<style>
+  .choice {
+    position: relative;
+    min-width: 0;
+  }
+
+  .time-chip {
+    display: grid;
+    place-items: center;
+    min-height: 58px;
+    padding: var(--space-1);
+    font-size: var(--fs-2);
+    color: var(--c-ink);
+    text-align: center;
+  }
+
+  input:checked + .time-chip {
+    background: var(--c-ochre);
+  }
+
+  input:focus-visible + .time-chip {
+    outline: 2px solid var(--c-cream);
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 768px) {
+    .time-chip {
+      font-size: var(--fs-3);
+    }
+  }
+</style>

@@ -1,0 +1,91 @@
+<section class="summary" aria-label="Jeres forespørgsel">
+  <p class="summary-heading">Jeres forespørgsel</p>
+  <h2>Bord til <span id="summary-guests">6</span></h2>
+  <dl aria-live="polite">
+    <div>
+      <dt>Dato</dt>
+      <dd id="summary-date">Vælg en dato</dd>
+    </div>
+    <div>
+      <dt>Tid</dt>
+      <dd id="summary-time">Vælg et tidspunkt</dd>
+    </div>
+    <div>
+      <dt>Anledning</dt>
+      <dd id="summary-occasion">Ikke valgt</dd>
+    </div>
+  </dl>
+  <p class="summary-note">Reserveret i 2 timer - bekræftes inden for 24 timer</p>
+</section>
+
+<style>
+  .summary {
+    padding: var(--space-3);
+    background: var(--c-green);
+    color: var(--c-cream);
+  }
+
+  .summary-heading {
+    color: var(--c-ochre);
+    font-size: var(--fs-3);
+    font-weight: 700;
+  }
+
+  .summary h2 {
+    font-family: var(--ff-serif);
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    margin-top: var(--space-1);
+  }
+
+  .summary dl {
+    margin: var(--space-3) 0 var(--space-2);
+    border-top: 1px solid var(--c-ochre);
+  }
+
+  .summary dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--c-ochre);
+    font-size: var(--fs-3);
+    font-weight: 700;
+  }
+
+  .summary dt {
+    color: var(--c-cream);
+  }
+
+  .summary dd {
+    margin: 0;
+    color: #b6b6b6;
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .summary dd.selected {
+    color: var(--c-cream);
+  }
+
+  .summary-note {
+    margin-top: var(--space-1);
+    font-size: var(--fs-1);
+    font-style: italic;
+    color: var(--c-ochre);
+  }
+
+  @media (min-width: 768px) {
+    .summary {
+      padding: 2.5rem;
+    }
+
+    .summary dl div {
+      font-size: clamp(1.25rem, 2vw, 1.875rem);
+    }
+
+    .summary-note {
+      font-size: var(--fs-2);
+    }
+  }
+</style>
