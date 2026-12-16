@@ -5,17 +5,17 @@
 // ikke virker ser man bare hele menuen i stedet for knapper der ikke gør noget
 
 const FILTERS = [
-  { value: "all",      label: "All" },
-  { value: "favorite", label: "★ Favourites" },
-  { value: "morning",  label: "Morning" },
+  { value: "all",      label: "Alle" },
+  { value: "favorite", label: "★ Favoritter" },
+  { value: "morning",  label: "Morgen" },
   { value: "snacks",   label: "Snacks" },
-  { value: "sandwich", label: "Sandwiches" },
+  { value: "sandwich", label: "Sandwich" },
   { value: "pizza",    label: "Pizza" },
-  { value: "drinks",   label: "Drinks" },
+  { value: "drinks",   label: "Drikkevarer" },
 ];
 ---
 
-<div class="menu-filter" role="group" aria-label="Filter the menu" data-menu-filter hidden>
+<div class="menu-filter" role="group" aria-label="Filtrer menukortet" data-menu-filter hidden>
   {FILTERS.map((filter) => (
     <button
       type="button"

@@ -32,8 +32,8 @@ export interface Item {
 
 // Hvid/rød/rose står ikke i beskrivelsen i databasen, så vi tager den fra kategorien
 const WINE_TYPE: Record<string, string> = {
-  white_wine: "White",
-  red_wine: "Red",
+  white_wine: "Hvid",
+  red_wine: "Rød",
   rose: "Rosé",
 };
 
@@ -56,13 +56,14 @@ export async function getMenu(): Promise<MenuRow[]> {
   return res.json();
 }
 
-// Laver en række fra databasen om til det vi viser. Engelsk først, og dansk hvis der ikke er en engelsk tekst
+// Laver en række fra databasen om til det vi viser. Vi bruger de danske kolonner,
+// _en kolonnerne ligger stadig i databasen hvis vi laver en engelsk version senere
 export function toItem(row: MenuRow): Item {
-  const description = row.description_en ?? row.description ?? undefined;
+  const description = row.description ?? undefined;
   const wineType = WINE_TYPE[row.category];
 
   return {
-    name: row.name_en ?? row.name,
+    name: row.name,
     price: row.price_bottle ? `${row.price} / ${row.price_bottle}` : String(row.price),
     description: wineType ? [wineType, description].filter(Boolean).join(" · ") : description,
     favorite: row.is_favorite,

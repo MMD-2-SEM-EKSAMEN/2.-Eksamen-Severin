@@ -1,9 +1,9 @@
 ---
 // Header på alle sider. På mobil er menuen gemt bag burger knappen.
 const links = [
-  { href: "/index", label: "Home" },
-  { href: "/private-events", label: "Private events" },
-  { href: "/book", label: "Book a table" },
+  { href: "/", label: "Forside" },
+  { href: "/private-events", label: "Selskaber" },
+  { href: "/book", label: "Book bord" },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, "");
@@ -19,17 +19,14 @@ const path = Astro.url.pathname.replace(/\/$/, "");
     <span class="visually-hidden">Menu</span>
   </button>
 
-  <nav id="site-nav" class="site-nav" aria-label="Main">
+  <nav id="site-nav" class="site-nav" aria-label="Hovedmenu">
     {links.map((link) => (
       <a href={link.href} aria-current={path === link.href ? "page" : undefined}>
         {link.label}
       </a>
     ))}
-    <a href="/da" lang="da">
-      DA
-    </a>
-    <a href="/book" class="btn btn--header">
-      MENU
+    <a href="/menu" class="btn btn--header">
+      Menukort
     </a>
   </nav>
 </header>
