@@ -33,8 +33,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
 
 <script>
   // Vi skifter bare aria-expanded mellem true/false. Skærmlæsere kan læse
-  // den, og CSS'en bruger den samme til at vise menuen, så vi ikke skal
-  // holde styr på en ekstra klasse også
+  // den, og CSS'en bruger den samme til at vise menuen, så vi ikke skal holde styr på en ekstra klasse også
   const toggle = document.querySelector(".nav-toggle");
 
   toggle?.addEventListener("click", () => {

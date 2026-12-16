@@ -12,11 +12,16 @@ const food = [
   { id: "brunch", title: "Brunch", note: "serveres til kl. 12", categories: ["brunch"] },
   { id: "snacks", title: "Snacks & kage", categories: ["snacks"] },
   { id: "sandwiches", title: "Sandwich & salat", categories: ["sandwich"] },
+  { id: "brunch", title: "Brunch", note: "serveres til kl. 12", categories: ["brunch"] },
+  { id: "snacks", title: "Snacks & kage", categories: ["snacks"] },
+  { id: "sandwiches", title: "Sandwich & salat", categories: ["sandwich"] },
 ];
 
 const pizzas = itemsIn(rows, ["pizza"]);
 
 const drinks = [
+  { title: "Vin", note: "glas / flaske", categories: ["white_wine", "red_wine", "rose"] },
+  { title: "Fadøl", note: "40 cl", categories: ["draft_beer"] },
   { title: "Vin", note: "glas / flaske", categories: ["white_wine", "red_wine", "rose"] },
   { title: "Fadøl", note: "40 cl", categories: ["draft_beer"] },
   { title: "Cocktails", categories: ["drinks"] },
@@ -80,6 +85,7 @@ const drinks = [
     <!-- Drikkevarer -->
     <section id="drinks" class="drinks" data-filter-group>
       <div class="container">
+        <h2 class="drinks__title">Drikkevarer</h2>
         <h2 class="drinks__title">Drikkevarer</h2>
         <div class="drinks__grid">
           {drinks.map((group) => (
