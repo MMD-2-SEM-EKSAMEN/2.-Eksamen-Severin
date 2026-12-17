@@ -82,7 +82,7 @@ const appleMapsUrl = `https://maps.apple.com/directions?destination=${destinatio
 
   <img
     class="group-booking__image"
-    src="https://hhonqeiibftyrrvyivbf.supabase.co/storage/v1/object/public/all%20photos/photo_7.png"
+    src="https://hhonqeiibftyrrvyivbf.supabase.co/storage/v1/object/public/all%20photos/photo_7.webp"
     alt="Gæster ved et langbord hos Severin"
     width="5056"
     height="3392"
@@ -116,34 +116,34 @@ const appleMapsUrl = `https://maps.apple.com/directions?destination=${destinatio
 </Layout>
 
 <style>
- .hero {
-  display: flex;
-  align-items: flex-end;
-  min-height: 80vh;
-  background-size: cover;
-  background-position: center;
-}
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 80vh;
+    background-size: cover;
+    background-position: center;
+  }
 
-.hero__details {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-  width: 100%;
-  padding: 0 var(--gutter) var(--space-4);
-  color: white;
-  font-family: var(--ff-caps);
-  font-size: clamp(1.25rem, 2.45vw, 2.3125rem);
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  text-shadow: 0 1px 5px rgb(0 0 0 / 80%);
-}
+  .hero__details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    width: 100%;
+    padding: 0 var(--gutter) var(--space-4);
+    color: var(--c-cream);
+    font-family: var(--ff-caps);
+    font-size: clamp(var(--fs-1), 2.45vw, var(--fs-4));
+    line-height: var(--lh-tight);
+    letter-spacing: 0.12em;
+    text-shadow: 0 1px 5px color-mix(in srgb, var(--c-ink) 80%, transparent);
+  }
 
   .home-cards {
     display: grid;
-    gap: 1.8125rem;
-    max-width: 94.5rem;
-    margin: 3.375rem auto 0;
+    gap: var(--space-4);
+    max-width: var(--page-max);
+    margin: var(--space-6) auto 0;
   }
 
   @media (min-width: 768px) {
@@ -159,107 +159,110 @@ const appleMapsUrl = `https://maps.apple.com/directions?destination=${destinatio
   }
 
   .group-booking {
-  display: grid;
-  max-width: 94.5rem;
-  margin: 3.75rem auto 0;
-  background: var(--c-wine);
-  color: var(--c-cream);
-}
-
-.group-booking__content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2.5rem var(--space-3);
-}
-
-.group-booking h2 {
-  font-family: var(--ff-serif);
-  font-size: clamp(2.5rem, 4.25vw, 4rem);
-  line-height: 0.95;
-}
-
-.group-booking__text {
-  display: grid;
-  gap: var(--space-3);
-  margin-block: clamp(2rem, 4vw, 3.75rem) 0;
-  padding-block: 1.75rem;
-  border-block: 3px solid var(--c-ochre);
-  font-size: clamp(1.25rem, 2vw, 1.875rem);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.group-booking__action {
-  align-self: flex-end;
-  margin-top: clamp(2rem, 3.3vw, 3.125rem);
-}
-
-.group-booking__image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-@media (min-width: 768px) {
-  .group-booking {
-    grid-template-columns: minmax(0, 51.6fr) minmax(0, 48.4fr);
-    min-height: 41.9375rem;
+    display: grid;
+    max-width: var(--page-max);
+    margin: var(--space-8) auto 0;
+    background: var(--c-wine);
+    color: var(--c-cream);
   }
 
   .group-booking__content {
-    padding: 3.125rem clamp(1.5rem, 3.3vw, 3.125rem) 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-6) var(--space-3);
+  }
+
+  .group-booking h2 {
+    font-family: var(--ff-serif);
+    font-size: clamp(var(--fs-4), 4.25vw, var(--fs-6));
+    line-height: var(--lh-tight);
+  }
+
+  .group-booking__text {
+    display: grid;
+    gap: var(--space-3);
+    margin-block: clamp(var(--space-4), 4vw, var(--space-8)) 0;
+    padding-block: var(--space-4);
+    border-block: 3px solid var(--c-ochre);
+    font-size: clamp(var(--fs-2), 2vw, var(--fs-4));
+    font-weight: 400;
+    line-height: var(--lh-tight);
+  }
+
+  .group-booking__action {
+    align-self: flex-end;
+    margin-top: clamp(var(--space-4), 3.3vw, var(--space-6));
   }
 
   .group-booking__image {
-    height: 100%;
-    min-height: 0;
-    aspect-ratio: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
-}
+
+  @media (min-width: 768px) {
+    .group-booking {
+      grid-template-columns: minmax(0, 51.6fr) minmax(0, 48.4fr);
+      min-height: 41.9375rem;
+    }
+
+    .group-booking__content {
+      padding: var(--space-6) clamp(var(--space-3), 3.3vw, var(--space-6)) var(--space-2);
+    }
+
+    .group-booking__image {
+      height: 100%;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+  }
 
   .group-booking__action .btn {
-  --btn-line: var(--c-ochre);
-  padding: 1.25rem 2rem;
-  text-align: center;
-}
+    --btn-line: var(--c-ochre);
+    padding: var(--space-2) var(--space-4);
+    text-align: center;
+  }
 
-.visit {
-  display: grid;
-  gap: var(--space-3);
-  width: min(73.9375rem, calc(100% - 2 * var(--space-3)));
-  margin: 3.75rem auto var(--space-8);
-  text-align: center;
-}
+  /* Kort og rutevejledning */
 
-.visit__heading {
-  display: grid;
-  gap: var(--space-1);
-}
+  .visit {
+    display: grid;
+    gap: var(--space-3);
+    width: min(
+      calc(var(--page-max) * 5 / 6),
+      calc(100% - 2 * var(--space-3))
+    );
+    margin: var(--space-8) auto var(--space-8);
+    text-align: center;
+  }
 
-.visit h2 {
-  font-size: clamp(var(--fs-4), 3.2vw, var(--fs-5));
-  color: var(--c-green);
-}
+  .visit__heading {
+    display: grid;
+    gap: var(--space-1);
+  }
 
-.visit__heading p {
-  font-size: var(--fs-2);
-  font-style: italic;
-  font-weight: 700;
-}
+  .visit h2 {
+    font-size: clamp(var(--fs-4), 3.2vw, var(--fs-5));
+    color: var(--c-green);
+    font-weight: 400;
+  }
 
+  .visit__heading p {
+    font-size: var(--fs-2);
+    font-style: italic;
+    font-weight: 700;
+  }
 
-.visit__map {
-  justify-self: center;
-  width: 100%;
-  max-width: 60rem;
-}
+  .visit__map {
+    justify-self: center;
+    width: 100%;
+    max-width: calc(var(--page-max) * 2 / 3);
+  }
 
-.visit__map img {
-  width: 100%;
-  height: auto;
-  
-}
-
+  .visit__map img {
+    width: 100%;
+    height: auto;
+  }
 </style>

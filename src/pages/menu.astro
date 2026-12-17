@@ -1,5 +1,5 @@
 ---
-// Menusiden. Data kommer fra Supabase (se src/lib/menu.ts).
+// Data kommer fra Supabase (se src/lib/menu.ts).
 // Her bestemmer vi kun hvilke kategorier der skal ind i hvilken sektion
 import Layout from "../layouts/Layout.astro";
 import MenuItem from "../components/MenuItem.astro";
@@ -12,21 +12,16 @@ const food = [
   { id: "brunch", title: "Brunch", note: "serveres til kl. 12", categories: ["brunch"] },
   { id: "snacks", title: "Snacks & kage", categories: ["snacks"] },
   { id: "sandwiches", title: "Sandwich & salat", categories: ["sandwich"] },
-  { id: "brunch", title: "Brunch", note: "serveres til kl. 12", categories: ["brunch"] },
-  { id: "snacks", title: "Snacks & kage", categories: ["snacks"] },
-  { id: "sandwiches", title: "Sandwich & salat", categories: ["sandwich"] },
 ];
 
 const pizzas = itemsIn(rows, ["pizza"]);
 
 const drinks = [
   { title: "Vin", note: "glas / flaske", categories: ["white_wine", "red_wine", "rose"] },
-  { title: "Fadøl", note: "40 cl", categories: ["draft_beer"] },
-  { title: "Vin", note: "glas / flaske", categories: ["white_wine", "red_wine", "rose"] },
-  { title: "Fadøl", note: "40 cl", categories: ["draft_beer"] },
   { title: "Cocktails", categories: ["drinks"] },
-  { title: "Sodavand", note: "40 cl", categories: ["soda"] },
   { title: "Kaffe & te", note: "havremælk +5", categories: ["coffee"] },
+  { title: "Fadøl", note: "40 cl", categories: ["draft_beer"] },
+  { title: "Sodavand", note: "40 cl", categories: ["soda"] },
   { title: "Vand", categories: ["water"] },
 ];
 ---
@@ -38,14 +33,6 @@ const drinks = [
       <p class="lead">Bestil og betal ved bordet. Vi tager kort i DKK og EUR.</p>
       <p class="hero__note">★ Husets favorit · Spørg os gerne om allergener</p>
     </section>
-
-    <nav class="section-nav" aria-label="Sektioner i menukortet">
-      {food.map((section) => (
-        <a href={`#${section.id}`}>{section.title}</a>
-      ))}
-      <a href="#pizza">Pizza</a>
-      <a href="#drinks">Drikkevarer</a>
-    </nav>
 
     <MenuFilter />
 
@@ -82,10 +69,8 @@ const drinks = [
       </section>
     </div>
 
-    <!-- Drikkevarer -->
     <section id="drinks" class="drinks" data-filter-group>
       <div class="container">
-        <h2 class="drinks__title">Drikkevarer</h2>
         <h2 class="drinks__title">Drikkevarer</h2>
         <div class="drinks__grid">
           {drinks.map((group) => (
@@ -121,26 +106,6 @@ const drinks = [
     color: var(--c-ink-muted);
   }
 
-  .section-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-1) var(--space-4);
-    padding: var(--space-2) var(--gutter);
-    border-block: 1px solid var(--c-ochre);
-    font-family: var(--ff-caps);
-    font-size: var(--fs-2);
-  }
-
-  .section-nav a {
-    color: var(--c-green);
-    text-decoration: none;
-  }
-
-  .section-nav a:hover {
-    text-decoration: underline;
-  }
-
   .food {
     display: grid;
     gap: var(--space-6);
@@ -165,6 +130,7 @@ const drinks = [
     padding: var(--space-6) var(--space-4);
     background: var(--c-green);
     color: var(--c-cream);
+    max-height: fit-content;
   }
 
   .pizza__eyebrow {
@@ -213,6 +179,9 @@ const drinks = [
   @media (min-width: 768px) {
     .food {
       grid-template-columns: 1fr 1fr;
+    }
+    .drinks__grid {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>

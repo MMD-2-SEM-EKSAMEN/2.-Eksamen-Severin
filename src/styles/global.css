@@ -3,15 +3,13 @@
 
    Farver og fonte er taget fra vores prototype i Figma ("Eksamen - Severin").
    Størrelserne er IKKE kopieret 1:1 fra Figma, de var for skæve. Vi har
-   rundet dem af til tre faste systemer:
+   rundet dem af til to faste systemer:
 
    1. Skriftstørrelser – 6 trin: 16 / 20 / 24 / 32 / 48 / 64 px
    2. Afstande         – 8px grid: 8 / 16 / 24 / 32 / 48 / 64 px
-   3. Breakpoint       – mobile first, kun ét breakpoint på 768px (tablet og op)
 
    Vi bruger rem til tekst og afstande så siden skalerer med hvis brugeren
-   har sat en større skriftstørrelse i sin browser. px bruges kun til
-   borders og breakpointet.
+   har sat en større skriftstørrelse i sin browser.
    ========================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+SC:wght@400;700&display=swap");
@@ -196,7 +194,7 @@ a {
   display: flex;
 }
 
-/* :not(.btn) fordi ellers overskrver link-farven Book a table knappen
+/* :not(.btn) fordi ellers overskriver link-farven Menukort knappen
    og teksten blev usynlig */
 .site-nav a:not(.btn) {
   font-size: var(--fs-3);
@@ -433,7 +431,7 @@ a {
 }
 
 /* hidden skal altid vinde. Ellers blev retterne ved med at vises når man
-   filtrerede, fordi .menu-item { display: grid } overskrev hidden */
+   filtrerede, fordi .menu-item { display: grid } overskrev hidden:) */
 [hidden] {
   display: none !important;
 }

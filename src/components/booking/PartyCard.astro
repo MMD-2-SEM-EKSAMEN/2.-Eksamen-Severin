@@ -16,7 +16,7 @@ const { image } = Astro.props;
   </div>
 
   <div class="party-button">
-    <a class="btn" href="/private-events">Send en forespørgsel</a>
+    <a class="btn" href="mailto:info@severin-cph.dk">Send en forespørgsel</a>
   </div>
 </article>
 
@@ -24,7 +24,7 @@ const { image } = Astro.props;
   .party-card {
     background: var(--c-wine);
     color: var(--c-cream);
-    padding-bottom: 2.5rem;
+    padding-bottom: var(--space-6);
     overflow: hidden;
   }
 
@@ -41,16 +41,16 @@ const { image } = Astro.props;
 
   .party-content h2 {
     font-family: var(--ff-serif);
-    font-size: clamp(2rem, 4.25vw, 4rem);
-    line-height: 1;
+    font-size: var(--fs-5);
+    line-height: var(--lh-tight);
     margin-bottom: var(--space-4);
   }
 
   .party-content p {
     border-block: 3px solid var(--c-ochre);
-    padding-block: 1.75rem;
+    padding-block: var(--space-4);
     max-width: 27.375rem;
-    font-size: clamp(1.25rem, 2vw, 1.875rem);
+    font-size: var(--fs-3);
     font-weight: 700;
     line-height: var(--lh-tight);
   }
@@ -65,12 +65,12 @@ const { image } = Astro.props;
     --btn-bg: var(--c-cream);
     --btn-line: var(--c-ochre);
     text-align: center;
-    padding-block: 1.25rem;
+    padding-block: var(--space-2);
   }
 
   @media (min-width: 1200px) {
     .party-content {
-      padding: 2rem 3.125rem 1.5rem;
+      padding: var(--space-4) var(--space-6) var(--space-3);
     }
   }
 </style>

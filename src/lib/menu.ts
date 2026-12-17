@@ -1,12 +1,11 @@
 // Henter menuen fra Supabase.
 // Det sker når siden bygges, ikke når man besøger den. Astro henter data
-// én gang og laver det om til almindelig HTML, så browseren snakker aldrig
+// en gang og laver det om til almindelig HTML, så browseren snakker aldrig
 // med Supabase. Ulempen er at hvergang menuen ændres skal siden bygges igen
 
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.PUBLIC_SUPABASE_KEY;
 
-// Sådan ser én række i menu_items tabellen ud
 export interface MenuRow {
   id: number;
   category: string;
@@ -18,7 +17,7 @@ export interface MenuRow {
   price_bottle: number | null;
   is_favorite: boolean;
   sort_order: number;
-  menu_items_category: string[] | null; // tags til filteret, fx ["morgen", "drinks"]
+  menu_items_category: string[] | null; // tags til filteret, fx ["brunch", "drinks"]
 }
 
 // Det som <MenuItem> skal bruge for at vise en ret

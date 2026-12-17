@@ -1,0 +1,109 @@
+---
+import Layout from "../layouts/Layout.astro";
+const guest = Astro.url.searchParams.get("guests");
+---
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const guests = params.get("guests");
+
+  document.querySelector("#guest-count")!.textContent = guests;
+</script>
+
+
+
+<Layout>
+<section class="thanks">
+
+  <div>
+    <p>Forespørgsel modtaget</p>
+    <h1>Tak for jeres forespørgsel</h1>
+  </div>
+
+
+  <div class="thanks_content">
+    <p>
+  Vi har modtaget jeres forespørgsel på bord til&nbsp;<span id="guest-count"></span> personer.
+  I får en bekræftelse på mail inden for 24 timer.
+</p>
+
+    <p>Er der noget, vi skal vide på forhånd, så skriv til&nbsp;<a href="mailto:info@severin-cph.dk">info@severin-cph.dk</a>.
+    </p>
+  </div>
+
+
+  <div class="thanks_links">
+    <a href="/">Til forsiden</a>
+    <a href="/menu">Se menukorttet</a>
+  </div>
+
+
+</section>
+</Layout>
+
+
+
+<style>
+  .thanks {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--space-3);
+  }
+
+  .thanks h1 {
+    font-size: var(--fs-5);
+  }
+
+  .thanks > div:first-child p {
+    color: var(--c-wine);
+  }
+
+  .thanks_content {
+    color: var(--c-green);
+    font-size: var(--fs-3);
+    font-weight: 700;
+    max-width: 65rem;
+  }
+
+  .thanks_content a {
+    color: inherit;
+  }
+
+  .thanks_links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .thanks_links a {
+    color: var(--c-green);
+    text-decoration: none;
+    font-size: var(--fs-3);
+    border-top: 1px solid var(--c-green);
+    border-bottom: 1px solid var(--c-green);
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .thanks_links a:hover {
+    background: var(--c-green);
+    color: var(--c-cream);
+  }
+
+  @media (min-width: 768px) {
+    .thanks {
+      gap: var(--space-6);
+      padding-block: var(--space-8) 10rem;
+    }
+
+    .thanks h1 {
+      font-size: var(--fs-6);
+    }
+
+    .thanks_content {
+      margin-top: var(--space-8);
+    }
+  }
+</style>

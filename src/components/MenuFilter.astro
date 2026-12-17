@@ -5,24 +5,19 @@
 // ikke virker ser man bare hele menuen i stedet for knapper der ikke gør noget
 
 const FILTERS = [
-  { value: "all",      label: "Alle" },
+  { value: "all", label: "Alle" },
   { value: "favorite", label: "★ Favoritter" },
-  { value: "morning",  label: "Morgen" },
-  { value: "snacks",   label: "Snacks" },
+  { value: "brunch", label: "Brunch" },
+  { value: "snacks", label: "Snacks" },
   { value: "sandwich", label: "Sandwich" },
-  { value: "pizza",    label: "Pizza" },
-  { value: "drinks",   label: "Drikkevarer" },
+  { value: "pizza", label: "Pizza" },
+  { value: "drinks", label: "Drikkevarer" },
 ];
 ---
 
 <div class="menu-filter" role="group" aria-label="Filtrer menukortet" data-menu-filter hidden>
   {FILTERS.map((filter) => (
-    <button
-      type="button"
-      class="time-chip"
-      data-filter={filter.value}
-      aria-pressed={filter.value === "all" ? "true" : "false"}
-    >
+    <button type="button" data-filter={filter.value} aria-pressed={filter.value === "all" ? "true" : "false"}>
       {filter.label}
     </button>
   ))}
@@ -65,7 +60,23 @@ const FILTERS = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-1);
-    padding: var(--space-4) var(--gutter) 0;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-2) var(--gutter);
+    border-block: 1px solid var(--c-ochre);
+    font-family: var(--ff-caps);
+    font-size: var(--fs-2);
+  }
+
+  .menu-filter button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    color: var(--c-green);
+  }
+
+  .menu-filter button:hover {
+    text-decoration: underline;
   }
 </style>
