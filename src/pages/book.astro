@@ -9,9 +9,10 @@ import PartyCard from "../components/booking/PartyCard.astro";
 
 
 // Hent tidspunkter fra Supabase
-const url = "https://hhonqeiibftyrrvyivbf.supabase.co/rest/v1/";
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+const url = `${supabaseUrl}/rest/v1/`;
 const table = "booking_time";
-const key = "sb_publishable_2FCjcqh7SDmUOCAG6b9zLg_V6T4uTox";
+const key = import.meta.env.PUBLIC_SUPABASE_KEY;
 
 const options = {
   headers: { apikey: key }
@@ -26,7 +27,7 @@ console.log("data", data);
 
 
 
-const image = "https://hhonqeiibftyrrvyivbf.supabase.co/storage/v1/object/public/all%20photos/photo_15.webp";
+const image = `${supabaseUrl}/storage/v1/object/public/all%20photos/photo_15.webp`;
 ---
 
 
