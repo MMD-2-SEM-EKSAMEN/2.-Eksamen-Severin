@@ -1,0 +1,5 @@
+[build.environment]
+  # The Supabase project URL is public (photos are served from its storage and
+  # appear in the built HTML), so secrets scanning should not treat it as a secret.
+  # The key is still scanned and must only live in Netlify environment variables / .env.
+  SECRETS_SCAN_OMIT_KEYS = "PUBLIC_SUPABASE_URL"
