@@ -46,9 +46,8 @@ const { data } = Astro.props;
       <legend>Tidspunkt *</legend>
 
       <div class="times">
-        {data.map((slot) => {
-          return <TimeSlot time={slot.time} />;
-        })}
+         {data.map((slot: { time: string }) => {
+         return <TimeSlot time={slot.time} />;})}
       </div>
 
       <small>Bordet er reserveret til jer i 2 timer.</small>
