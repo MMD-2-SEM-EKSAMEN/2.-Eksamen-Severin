@@ -5,7 +5,7 @@ const links = [
   { href: "/book", label: "Book bord" },
 ];
 
-const path = Astro.url.pathname.replace(/\/$/, "");
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header class="site-header">
