@@ -133,11 +133,12 @@ const appleMapsUrl = `https://maps.apple.com/directions?destination=${destinatio
   padding: 0 var(--gutter) var(--space-4);
   color: white;
   font-family: var(--ff-caps);
-  font-size: clamp(1.25rem, 2.45vw, 2.3125rem);
+  font-size: clamp(1rem, 2.45vw, 2.3125rem);
   line-height: 1.2;
   letter-spacing: 0.12em;
   text-shadow: 0 1px 5px rgb(0 0 0 / 80%);
 }
+
 
   .home-cards {
     display: grid;
@@ -186,7 +187,7 @@ const appleMapsUrl = `https://maps.apple.com/directions?destination=${destinatio
   padding-block: 1.75rem;
   border-block: 3px solid var(--c-ochre);
   font-size: clamp(1.25rem, 2vw, 1.875rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
 }
 
@@ -225,6 +226,8 @@ const appleMapsUrl = `https://maps.apple.com/directions?destination=${destinatio
   text-align: center;
 }
 
+/* kort/rute sektion */
+
 .visit {
   display: grid;
   gap: var(--space-3);
@@ -241,6 +244,7 @@ const appleMapsUrl = `https://maps.apple.com/directions?destination=${destinatio
 .visit h2 {
   font-size: clamp(var(--fs-4), 3.2vw, var(--fs-5));
   color: var(--c-green);
+  font-weight: 400;
 }
 
 .visit__heading p {
