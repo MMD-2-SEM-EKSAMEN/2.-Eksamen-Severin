@@ -39,14 +39,6 @@ const drinks = [
       <p class="hero__note">★ Husets favorit · Spørg os gerne om allergener</p>
     </section>
 
-    <nav class="section-nav" aria-label="Sektioner i menukortet">
-      {food.map((section) => (
-        <a href={`#${section.id}`}>{section.title}</a>
-      ))}
-      <a href="#pizza">Pizza</a>
-      <a href="#drinks">Drikkevarer</a>
-    </nav>
-
     <MenuFilter />
 
     <!-- Mad: liste til venstre, grøn pizza boks til højre (under hinanden på mobil) -->
@@ -85,7 +77,6 @@ const drinks = [
     <!-- Drikkevarer -->
     <section id="drinks" class="drinks" data-filter-group>
       <div class="container">
-        <h2 class="drinks__title">Drikkevarer</h2>
         <h2 class="drinks__title">Drikkevarer</h2>
         <div class="drinks__grid">
           {drinks.map((group) => (
@@ -165,6 +156,7 @@ const drinks = [
     padding: var(--space-6) var(--space-4);
     background: var(--c-green);
     color: var(--c-cream);
+    max-height: fit-content;
   }
 
   .pizza__eyebrow {
