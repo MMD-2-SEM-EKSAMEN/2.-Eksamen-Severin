@@ -2,8 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import CardIndex from "../components/CardIndex.astro";
 
-const photoBase =
-  "https://hhonqeiibftyrrvyivbf.supabase.co/storage/v1/object/public/all%20photos";
+const photoBase = `${import.meta.env.PUBLIC_SUPABASE_URL}/storage/v1/object/public/all%20photos`;
 
 const heroImage = `${photoBase}/photo_30.webp`;
 
@@ -82,7 +81,7 @@ const appleMapsUrl = `https://maps.apple.com/directions?destination=${destinatio
 
   <img
     class="group-booking__image"
-    src="https://hhonqeiibftyrrvyivbf.supabase.co/storage/v1/object/public/all%20photos/photo_7.webp"
+    src={`${photoBase}/photo_7.webp`}
     alt="Gæster ved et langbord hos Severin"
     width="5056"
     height="3392"
