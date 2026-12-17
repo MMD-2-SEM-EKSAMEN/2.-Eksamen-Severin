@@ -58,6 +58,10 @@ import Layout from "../layouts/Layout.astro";
         padding: var(--space-6);
         text-align: center;
     }
+    .intro h1{
+        font-size: var(--fs-6);
+        font-weight: 500;
+    }
     .intro .lead{
         color: var(--c-ink);
     }
@@ -70,11 +74,18 @@ import Layout from "../layouts/Layout.astro";
         gap: var(--space-3);
         align-content: center;
         padding: var(--space-6) var(--gutter);
+        font-family: var(--ff-caps);
+        font-size: var(--fs-6);
+    }
+    .hero-text h2{
+        font-family: var(--ff-serif);
+        font-style: italic;
+        font-weight: 500;
+        font-size: var(--fs-5);
     }
     .hero-text p {
 padding-block: var(--space-3);
-border-block: 1px solid var(--c-ochre);
-font-size: var(--fs-1);
+font-size: var(--fs-3);
     }
     .hero img{
         width: 100%;
@@ -90,7 +101,7 @@ font-size: var(--fs-1);
         padding-bottom: var(--space-2);
         border-bottom: 1px solid var(--c-ink);
         font-family: var(--ff-caps);
-        font-weight: 500;
+        font-weight: 700;
         font-size: var(--fs-3);
         text-transform: uppercase;
         color: var(--c-ink);
@@ -103,6 +114,7 @@ font-size: var(--fs-1);
         justify-content: space-between;
         gap: var(--space-2);
         margin: var(--space-3)0 0;
+        font-weight: 500;
         font-size: var(--fs-3);
         text-transform: uppercase;
     }
@@ -110,7 +122,7 @@ font-size: var(--fs-1);
         font-family: var(--ff-serif);
         font-size: var(--fs-1);
         font-style: italic;
-        font-weight: 400;
+
         text-transform: none;
     }
     .info p{
@@ -133,13 +145,13 @@ font-size: var(--fs-1);
         background: var(--c-green);
         color: var(--c-cream);
     }
-    .label {
+    .price-card .label {
         color: var(--c-ochre);
         font-family: var(--ff-caps);
         font-size: var(--fs-3);
         text-transform: uppercase;
     }
-    .price {
+    .price-card .price {
         font-size: var(--fs-5);
     }
     .note {
@@ -161,6 +173,7 @@ grid-template-columns: 1fr 1fr;
         .hero-text{
             padding-inline:var(--space-8);
         }
+        .hero-text h2,.price-card .price{font-size: var(--fs-6);}
         .info{
             gap: var(--space-8);
             padding-block: var(--space-8);
