@@ -3,6 +3,12 @@ import Layout from "../layouts/Layout.astro";
 const guest = Astro.url.searchParams.get("guests");
 ---
 
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const guests = params.get("guests");
+
+  document.querySelector("#guest-count")!.textContent = guests;
+</script>
 
 
 
@@ -16,10 +22,12 @@ const guest = Astro.url.searchParams.get("guests");
 
 
   <div class="thanks_content">
-    <p>Vi har modtaget jeres forespørgsel på bord til {guest}. I får en bekræftelse på mail inden for 24 timer.</p>
+    <p>
+  Vi har modtaget jeres forespørgsel på bord til&nbsp;<span id="guest-count"></span> personer.
+  I får en bekræftelse på mail inden for 24 timer.
+</p>
 
-    <p>Er der noget, vi skal vide på forhånd, så skriv til 
-         <a href="mailto:info@severin-cph.dk">info@severin-cph.dk</a>.
+    <p>Er der noget, vi skal vide på forhånd, så skriv til&nbsp;<a href="mailto:info@severin-cph.dk">info@severin-cph.dk</a>.
     </p>
   </div>
 
