@@ -431,7 +431,7 @@ a {
 }
 
 /* hidden skal altid vinde. Ellers blev retterne ved med at vises når man
-   filtrerede, fordi .menu-item { display: grid } overskrev hidden */
+   filtrerede, fordi .menu-item { display: grid } overskrev hidden:) */
 [hidden] {
   display: none !important;
 }

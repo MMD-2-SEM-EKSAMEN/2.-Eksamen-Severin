@@ -1,6 +1,6 @@
 // Henter menuen fra Supabase.
 // Det sker når siden bygges, ikke når man besøger den. Astro henter data
-// én gang og laver det om til almindelig HTML, så browseren snakker aldrig
+// en gang og laver det om til almindelig HTML, så browseren snakker aldrig
 // med Supabase. Ulempen er at hvergang menuen ændres skal siden bygges igen
 
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
