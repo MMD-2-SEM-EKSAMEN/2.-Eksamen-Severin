@@ -18,10 +18,10 @@ const pizzas = itemsIn(rows, ["pizza"]);
 
 const drinks = [
   { title: "Vin", note: "glas / flaske", categories: ["white_wine", "red_wine", "rose"] },
-  { title: "Fadøl", note: "40 cl", categories: ["draft_beer"] },
   { title: "Cocktails", categories: ["drinks"] },
-  { title: "Sodavand", note: "40 cl", categories: ["soda"] },
   { title: "Kaffe & te", note: "havremælk +5", categories: ["coffee"] },
+  { title: "Fadøl", note: "40 cl", categories: ["draft_beer"] },
+  { title: "Sodavand", note: "40 cl", categories: ["soda"] },
   { title: "Vand", categories: ["water"] },
 ];
 ---
@@ -180,6 +180,9 @@ const drinks = [
   @media (min-width: 768px) {
     .food {
       grid-template-columns: 1fr 1fr;
+    }
+    .drinks__grid {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>
