@@ -73,16 +73,6 @@ const image = "https://hhonqeiibftyrrvyivbf.supabase.co/storage/v1/object/public
   });
 
 
-  const closedDays = ["12-24", "12-25", "12-26", "12-31", "01-01"];
-
-date.addEventListener("change", () => {
-  if (closedDays.includes(date.value.slice(5))) {
-    alert("Restauranten holder lukket den valgte dato.");
-    date.value = "";
-  }
-});
-
-
   // Opdater tidspunkt
   document.querySelectorAll('input[name="time"]').forEach((input) => {
     input.addEventListener("change", () => {
@@ -146,7 +136,6 @@ form.addEventListener("submit", (event) => {
 
 </Layout>
 
-
 <style>
   .hero {
     text-align: center;
@@ -161,7 +150,6 @@ form.addEventListener("submit", (event) => {
   .hero .lead {
     color: var(--c-ink-muted);
     font-weight: 600;
-    max-width: 70rem;
   }
 
   .booking {
@@ -178,10 +166,6 @@ form.addEventListener("submit", (event) => {
   @media (min-width: 768px) {
     .hero {
       padding-block: var(--space-8);
-    }
-
-    .hero h1 {
-      font-size: clamp(4rem, 6.9vw, 6.5rem);
     }
 
     .booking {

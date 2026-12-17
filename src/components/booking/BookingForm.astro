@@ -132,7 +132,6 @@ const { data } = Astro.props;
 
 </form>
 
-
 <style>
   /* Hele formularen */
 
@@ -153,7 +152,6 @@ const { data } = Astro.props;
 
   h2 {
     text-align: center;
-    font-size: var(--fs-4);
     border-bottom: 1px solid var(--c-ochre);
     padding-bottom: var(--space-1);
   }
@@ -217,12 +215,12 @@ const { data } = Astro.props;
     position: relative;
   }
 
- .occasions span {
-  display: block;
-  font-family: var(--ff-caps);
-  padding: var(--space-2);
-  color: var(--c-ink);
-}
+  .occasions span {
+    display: block;
+    font-family: var(--ff-caps);
+    padding: var(--space-2);
+    color: var(--c-ink);
+  }
 
   .occasions input:checked + span {
     background: var(--c-ochre);
